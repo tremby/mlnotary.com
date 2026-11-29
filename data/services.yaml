@@ -1,7 +1,7 @@
 - name: Real estate services
   services:
     - name: Real estate purchases and sales
-      url: /services/real-estate-purchases-and-sales/
+      url: /services/real-estate-purchase-and-sale/
     - name: Mortgage refinancing
       url: /services/mortgage-refinancing/
 
