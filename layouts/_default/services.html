@@ -157,12 +157,13 @@
         </picture>
       {{ end }}
       <div class="purple-overlay"></div>
+      {{ $hero := (site.GetPage "/services").Params.hero }}
       <div class="wrap">
         <div class="margin:auto align:center padding-x:3 padding-y:u10 padding-y@sm:u13 position:relative">
-          <p class="color:white margin-bottom:3">Our services</p>
+          <p class="color:white margin-bottom:3">{{ $hero.heading }}</p>
 
           <p class="max-width:prose margin:auto text-wrap:balance font-weight:light font-leading:1 font-size:h3 font-size@sm:h2 color:white margin-bottom:u10">
-            At Marine Landing Notary Public, we emphasize a personable client relationship, while maintaining the highest integrity of services performed.
+            {{ $hero.textMd | markdownify }}
           </p>
           <span class="line line:short fill:white margin:auto"></span>
         </div>

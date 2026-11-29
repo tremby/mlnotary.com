@@ -68,9 +68,9 @@
   <nav class="two-links fill:white" aria-label="Other pages">
     <article class="two-links__text two-links__1 padding:u8 padding@md:u10">
       <div>
-        <h2 class="font-size:h4 font-weight:regular font-leading:1 margin-bottom:u4">Our services</h2>
+        <h2 class="font-size:h4 font-weight:regular font-leading:1 margin-bottom:u4">{{ .Params.services.heading }}</h2>
         <div class="font-size:body max-width:prose margin-bottom:u8">
-          {{ .Params.serviceTextMd | markdownify }}
+          {{ .Params.services.textMd | markdownify }}
         </div>
         <a
           href="/services/"
@@ -86,10 +86,10 @@
     <article class="two-links__text two-links__2 padding:u8 padding@md:u10">
       <div>
         <h2 class="font-size:h4 font-weight:regular font-leading:1 margin-bottom:u4">
-          About us
+          {{ .Params.about.heading }}
         </h2>
         <div class="font-size:body max-width:prose margin-bottom:u8">
-          {{ .Params.aboutTextMd | markdownify }}
+          {{ .Params.about.textMd | markdownify }}
         </div>
         <a
           href="/about/"

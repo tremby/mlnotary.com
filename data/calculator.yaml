@@ -1,0 +1,22 @@
+# Longer text for the property transfer tax calculator form.
+
+fairMarketValueHintMd: |
+  Fair market value is the price which would be paid for the property
+  in the open market.
+  [See the Government of BC's website for further details][fmv].
+
+  [fmv]: https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax#fmv
+
+firstTimeBuyersHintMd: |
+  If unsure,
+  [see the Government of BC's information page][info]
+  or [give us a call](tel:{{< phone-intl >}}) to discuss your specific situation.
+
+  [info]: https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/exemptions/first-time-home-buyers
+
+newlyBuiltHomeHintMd: |
+  If unsure,
+  [see the Government of BC's information page][info]
+  or [give us a call](tel:{{< phone-intl >}}) to discuss your specific situation.
+
+  [info]: https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/exemptions/newly-built-home-exemption

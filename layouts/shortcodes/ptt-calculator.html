@@ -4,6 +4,8 @@
   calculator.initUi(document.querySelector("#ptt-calculator"));
 </script>
 
+{{ $text := hugo.Data.calculator }}
+
 <form id="ptt-calculator" class="ptt-calculator {{ .Get "class" }}">
   <header>
     <h2>BC property transfer tax calculator</h2>
@@ -34,8 +36,7 @@
         </div>
         <div class="hint">
           <p>
-            Fair market value is the price which would be paid for the property in the open market.
-            <a href="https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax#fmv" rel="noopener noreferrer" target="_blank">See the Government of BC’s website for further details</a>.
+            {{ $text.fairMarketValueHintMd | markdownify }}
           </p>
         </div>
       </div>
@@ -55,7 +56,9 @@
           </label>
         </div>
         <div class="hint">
-          <p>If unsure, <a href="https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/exemptions/first-time-home-buyers" rel="noopener noreferrer" target="_blank">see the Government of BC’s information page</a> or <a href="tel:{{ hugo.Data.meta.phone_intl }}">give us a call</a> to discuss your specific situation.</p>
+          <p>
+            {{ $text.firstTimeBuyersHintMd | markdownify }}
+          </p>
         </div>
       </div>
     </fieldset>
@@ -74,7 +77,9 @@
           </label>
         </div>
         <div class="hint">
-          <p>If unsure, <a href="https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/exemptions/newly-built-home-exemption" rel="noopener noreferrer" target="_blank">see the Government of BC’s information page</a> or <a href="tel:{{ hugo.Data.meta.phone_intl }}">give us a call</a> to discuss your specific situation.</p>
+          <p>
+            {{ $text.newlyBuiltHomeHintMd | markdownify }}
+          </p>
         </div>
       </div>
     </fieldset>

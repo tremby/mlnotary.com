@@ -10,19 +10,23 @@ headlineMd: |
   we are situated on Manitoba Street
   just south of Southwest Marine Drive --
   easily accessible to the surrounding communities in Vancouver and Richmond.
-serviceTextMd: |
-  As a full-service notary public practice,
-  we offer comprehensive notary services for real estate transactions,
-  personal estate planning,
-  and general notarization needs.
-  Whether you need help with
-  property transfers, wills, powers of attorney, or other legal documents,
-  our experienced team is here to support all your notary requirements.
-aboutTextMd: |
-  We strive to serve all our customers in the highest regard.
-  We want customers to leave with confidence that
-  their documents and plans are cared for,
-  delivering the highest quality of service to our community.
+services:
+  heading: Our services
+  textMd: |
+    As a full-service notary public practice,
+    we offer comprehensive notary services for real estate transactions,
+    personal estate planning,
+    and general notarization needs.
+    Whether you need help with
+    property transfers, wills, powers of attorney, or other legal documents,
+    our experienced team is here to support all your notary requirements.
+about:
+  heading: About us
+  textMd: |
+    We strive to serve all our customers in the highest regard.
+    We want customers to leave with confidence that
+    their documents and plans are cared for,
+    delivering the highest quality of service to our community.
 weight: 40
 menus:
   main:
