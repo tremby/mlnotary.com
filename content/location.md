@@ -38,7 +38,7 @@ menus:
   </address>
 </p>
 
-[Get directions via Google Maps]({{< directions-url >}})
+[Get directions via Google Maps]({{% directions-url %}})
 
 Appointments are required in most cases.
 [Call us](tel:{{< phone-intl >}}) to set up yours.
