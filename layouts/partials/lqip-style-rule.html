@@ -1,7 +1,7 @@
 {{- /*
-Return the lquip integer for an image, e.g.
+Return the LQIP integer for an image, e.g.
   {{ partial "lqip-value.html" $img }}
 */ -}}
-{{- with index hugo.Data.lqips .Name -}}
+{{- with index hugo.Data.lqips (strings.TrimPrefix "/" .Name) "lqip" -}}
   --lqip: {{ . }};
 {{- end -}}

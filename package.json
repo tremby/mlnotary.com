@@ -6,7 +6,7 @@
     "dev": "hugo --watch server",
     "get-hours": "node get-hours.mjs",
     "get-maps": "node get-maps.mjs",
-    "generate-lqips": "bash -O globstar -O extglob -O nullglob -O nocaseglob -c 'for file in assets/images/**/*.@(png|jpg|jpeg); do echo \"\\\"${file#assets}\\\": $(lrlqip \"$file\")\"; done;' >generated/lqips.yaml",
+    "generate-lqips": "lrlqip --strip 1 assets/images --datafile=generated/lqips.yaml",
     "build": "hugo",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -14,6 +14,7 @@
   "license": "UNLICENSED",
   "dependencies": {
     "@netlify/functions": "^2.4.1",
+    "lrlqip": "^0.1.1",
     "yaml": "^2.9.1"
   },
   "devDependencies": {

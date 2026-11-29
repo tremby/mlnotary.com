@@ -2,7 +2,7 @@
   HUGO_VERSION = "0.168.0"
 [build]
   publish = "public/"
-  command = "npm run get-hours && npm run build"
+  command = "npm run get-hours && npm run generate-lqips && npm run build"
 [[redirects]]
   from = "/services/"
   to = "/services/real-estate-purchase-and-sale/"

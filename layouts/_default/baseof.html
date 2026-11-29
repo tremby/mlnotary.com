@@ -42,8 +42,6 @@
 
     <!-- Styles -->
     {{ with resources.Get "css/main.css" | css.Build (dict "minify" true) -}}
-    {{- end }}
-    {{ with resources.Get "css/lqip-decoder.css" | css.Build (dict "minify" true) -}}
       <link rel="stylesheet" type="text/css" href="{{ .RelPermalink }}" />
     {{- end }}
 
