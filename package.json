@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Marine Landing Notary Public website",
   "scripts": {
-    "dev": "hugo --watch server",
+    "dev": "mkdir -p generated && sed 's/^\\[\\[redirects\\]\\]/[[server.redirects]]/' netlify.toml > generated/netlify-dev.toml && hugo server --watch --config hugo.yaml,generated/netlify-dev.toml",
     "get-hours": "node get-hours.mjs",
     "get-maps": "node get-maps.mjs",
     "generate-lqips": "lrlqip --strip 1 assets/images --datafile=generated/lqips.yaml",
