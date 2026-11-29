@@ -99,7 +99,7 @@
       <div class="display:none display@md:block column:12 column@md:3 position:relative">
         {{ with resources.Get "images/Upper Left Photography - Marine Landing Notary-11.jpg" }}
           {{ $2_5 := partial "crop-offset.html" (slice . "1632x4080+916+0") }}
-          {{ $7_10 := partial "crop-offset.tml" (slice . "2846x4080+406+0") }}
+          {{ $7_10 := partial "crop-offset.html" (slice . "2846x4080+406+0") }}
           {{ $square := .Crop "3727x3727 Bottom" }}
           <picture>
             {{ range slice "avif" "webp" "jpeg" }}
