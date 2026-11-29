@@ -41,10 +41,9 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/iPhone-6-Plus.png" />
 
     <!-- Styles -->
-    {{ with resources.Get "css/main.css" | resources.Minify -}}
-      <link rel="stylesheet" type="text/css" href="{{ .RelPermalink }}" />
+    {{ with resources.Get "css/main.css" | css.Build (dict "minify" true) -}}
     {{- end }}
-    {{ with resources.Get "css/lqip-decoder.css" | resources.Minify -}}
+    {{ with resources.Get "css/lqip-decoder.css" | css.Build (dict "minify" true) -}}
       <link rel="stylesheet" type="text/css" href="{{ .RelPermalink }}" />
     {{- end }}
 
