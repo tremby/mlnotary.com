@@ -1,0 +1,21 @@
+.menu-item {
+  position: relative;
+  display: block;
+  text-decoration: none;
+
+  &::before {
+    content: "";
+    display: block;
+    position: absolute;
+    height: 2px;
+    top: 100%;
+    left: 0;
+    width: 100%;
+  }
+  &.has-active::before {
+    background-color: var(--primary-l3);
+  }
+  &.is-active::before {
+    background-color: var(--primary-l1);
+  }
+}

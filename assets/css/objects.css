@@ -12,22 +12,3 @@
   width: 3.28rem;
   height: 3.28rem;
 }
-.line {
-  clear: both;
-  display: block;
-  width: 100%;
-  height: var(--line-weight);
-  background-color: var(--border-color);
-}
-
-.line\:short {
-  width: 60px;
-  height: 2px;
-  background: var(--black);
-}
-
-@media (min-width: 768px) {
-  .line\:short {
-    width: 80px;
-  }
-}

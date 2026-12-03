@@ -1,0 +1,12 @@
+/* A short, bold horizontal rule used to punctuate headings */
+.rule {
+  clear: both;
+  display: block;
+  width: 60px;
+  height: 2px;
+  background: var(--black);
+
+  @media (min-width: 768px) {
+    width: 80px;
+  }
+}

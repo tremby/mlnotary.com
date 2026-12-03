@@ -7,6 +7,8 @@
 @import "layout.css" layer(layout);
 
 @import "objects.css" layer(components);
+@import "menu-item.css" layer(components);
+@import "rule.css" layer(components);
 @import "slidemenu.css" layer(components);
 @import "tabs.css" layer(components);
 @import "header.css" layer(components);

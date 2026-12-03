@@ -1,20 +1,19 @@
-<aside class="slidemenu slidemenu-direction:right" id="hamburger-menu">
-  <div class="slidemenu/overlay"></div>
-  <nav class="slidemenu/content padding-x:u6 padding-y:u6" aria-label="Main navigation">
-    <div class="slidemenu/header">
-      <button type="button" class="slidemenu/close js-hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="hamburger-menu"></button>
+<aside class="slidemenu" id="hamburger-menu">
+  <div class="overlay"></div>
+  <nav class="panel" aria-label="Main navigation">
+    <div class="top">
+      <button type="button" class="close js-hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="hamburger-menu"></button>
     </div>
 
-    <div class="padding-top:3">
-      <ul class="flex flex-direction:column align-items:center gap:u4">
+    <div>
+      <ul class="links">
         {{ $page := .Page }}
         {{ range site.Menus.main }}
           <li>
             <a
               href="{{ .URL }}"
               class="
-                main-menu-item
-                font-size:h4 text-decoration:none
+                menu-item
                 {{ if $page.HasMenuCurrent .Menu . }}has-active{{ end }}
                 {{ if $page.IsMenuCurrent .Menu . }}is-active{{ end }}
               "
@@ -31,7 +30,7 @@
           </li>
         {{ end }}
         <li>
-          <a href="tel:{{ hugo.Data.meta.phone_intl }}" class="button font-size:h4 nowrap">
+          <a href="tel:{{ hugo.Data.meta.phone_intl }}" class="button call">
             <svg viewBox="0 0 24 24" fill="currentColor" style="width: 1em; height: 1em; display: inline-block; vertical-align: text-top;" aria-hidden="true">
               <path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" />
             </svg>
@@ -40,17 +39,17 @@
         </li>
       </ul>
 
-      <div class="padding-x:u4">
-        <span class="line line:short margin:auto margin-top:u8 margin-bottom:u8"></span>
-        <address class="font-size:tiny font-leading:2 font-weight:regular align:center">
+      <div class="contact">
+        <span class="rule"></span>
+        <address>
           {{ partial "address" }}
-          <div class="margin-top:u6">
+          <div class="details">
             Email: <a href="mailto:{{ hugo.Data.meta.email }}">{{ hugo.Data.meta.email }}</a><br />
             Phone: <a href="tel:{{ hugo.Data.meta.phone_intl }}">{{ hugo.Data.meta.phone }}</a><br />
             Fax: <a href="fax:{{ hugo.Data.meta.fax_intl }}">{{ hugo.Data.meta.fax }}</a>
           </div>
         </address>
-        <div class="flex justify-content:center margin-top:u8">
+        <div class="logomark">
           <a href="/" aria-label="Go to home page">
             {{- with resources.Get "images/logomark-brand.svg" -}}
               <img src="{{ .RelPermalink }}" width="64" height="64" style="width:70px; height:auto" alt="Marine Landing Notary Public logo" />

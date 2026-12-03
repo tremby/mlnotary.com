@@ -3,7 +3,7 @@
 const toggleClass = ".js-hamburger";
 const menuToggles = document.querySelectorAll(toggleClass);
 const menu = document.querySelector(".slidemenu");
-const overlay = document.querySelector(".slidemenu\\/overlay");
+const overlay = document.querySelector(".slidemenu .overlay");
 
 for (const button of menuToggles) {
   button.addEventListener("click", (e) => {
