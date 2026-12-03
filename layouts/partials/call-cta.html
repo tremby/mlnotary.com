@@ -1,11 +1,11 @@
 <section class="call-cta" aria-labelledby="call-cta-heading">
   <h2 id="call-cta__heading">{{ .heading }}</h2>
 
-  <div class="call-cta__body">
+  <div class="body">
     {{ .textMd | markdownify }}
   </div>
 
-  <a href="tel:{{ hugo.Data.meta.phone_intl }}" class="call-cta__button button font-size:h6 nowrap">
+  <a href="tel:{{ hugo.Data.meta.phone_intl }}" class="button">
     {{ partial "phone-icon.html" }}
     Call Us
   </a>

@@ -1,55 +1,70 @@
 .map {
+  position: relative;
+  margin: auto;
   overflow: hidden;
-}
-.map__link {
-  display: flex;
-  justify-content: center;
-}
-.map__center {
-  max-width: none;
-  flex: none;
-}
-.map__side {
-  flex: none;
-  display: none;
-}
-@media screen and (min-width: 1281px) {
-  .map__side--1 {
-    display: block;
+
+  .link {
+    display: flex;
+    justify-content: center;
   }
-}
-@media screen and (min-width: 2305px) {
-  .map__side--2 {
-    display: block;
+
+  .center {
+    max-width: none;
+    flex: none;
   }
-}
-@media screen and (min-width: 3329px) {
-  .map__side--3 {
-    display: block;
+
+  /* The pictures wrapping the side tiles don't take part in the layout */
+  .link > picture:has(.side) {
+    display: contents;
   }
-}
-.map__pin {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-}
-.map__pin__bubble {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  transform: translateX(-50%);
-}
-.map__pin__bubble img {
-  width: revert;
-  height: revert;
-  max-width: none;
-}
-.map__attribution {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  background: rgba(170, 170, 170, 0.5);
-  font-size: 11px;
-  line-height: 1;
-  padding: 2px;
+
+  .side {
+    flex: none;
+    display: none;
+
+    @media screen and (min-width: 1281px) {
+      &.side-1 {
+        display: block;
+      }
+    }
+    @media screen and (min-width: 2305px) {
+      &.side-2 {
+        display: block;
+      }
+    }
+    @media screen and (min-width: 3329px) {
+      &.side-3 {
+        display: block;
+      }
+    }
+  }
+
+  .pin {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+
+    .bubble {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      transform: translateX(-50%);
+
+      img {
+        width: revert;
+        height: revert;
+        max-width: none;
+      }
+    }
+  }
+
+  .attribution {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: rgba(170, 170, 170, 0.5);
+    font-size: 11px;
+    line-height: 1;
+    padding: 2px;
+  }
 }

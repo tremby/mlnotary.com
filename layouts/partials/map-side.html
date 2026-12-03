@@ -9,11 +9,11 @@
 {{- $avif1x := $png1x.Process "avif drawing" -}}
 {{- $avif2x := $png2x.Process "avif drawing" -}}
 
-<picture class="display:contents">
+<picture>
   <source type="image/avif" srcset="{{ $avif1x.RelPermalink }}, {{ $avif2x.RelPermalink }} 2x">
   <source type="image/webp" srcset="{{ $webp1x.RelPermalink }}, {{ $webp2x.RelPermalink }} 2x">
   <img
-    class="map__side map__side--{{ $index }}"
+    class="side side-{{ $index }}"
     src="{{ $png1x.RelPermalink }}"
     srcset="{{ $png2x.RelPermalink }} 2x"
     width="{{ $png1x.Width }}"

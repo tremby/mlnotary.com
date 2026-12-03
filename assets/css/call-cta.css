@@ -15,9 +15,14 @@
     color: var(--primary-d1);
   }
 
-  .call-cta__body {
+  .body {
     margin-block: 1em;
     text-wrap: pretty;
+  }
+
+  .button {
+    font-size: var(--h6);
+    white-space: nowrap;
   }
 
   @media (min-width: 512px) {
