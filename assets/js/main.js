@@ -48,7 +48,7 @@ document.addEventListener("click", (event) => {
   const link = event.target.closest('a[href^="tel:"]');
   if (!link) return;
   if (popover.contains(link)) return;
-  if (document.querySelector("footer").contains(link)) return;
+  if (/\b\d{3}-\d{4}\b/.test(link.textContent)) return;
 
   activeLink?.style.removeProperty("anchor-name");
   activeLink = link;
