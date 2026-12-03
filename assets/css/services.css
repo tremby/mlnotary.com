@@ -1,7 +1,8 @@
 .services-hero {
   display: flex;
   flex-wrap: wrap;
-  background-color: var(--white);
+  background-color: var(--primary);
+  color: var(--white);
 
   .backdrop {
     position: relative;
@@ -37,10 +38,6 @@
     @media (min-width: 768px) {
       padding-block: var(--u13);
     }
-  }
-
-  p {
-    color: var(--white);
   }
 
   .lede {
