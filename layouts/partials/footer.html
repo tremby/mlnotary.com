@@ -1,30 +1,30 @@
-<footer class="padding-y:u12 fill:footer">
-  <div class="wrap align:center max-width:max-content">
-    <div class="flex gap:u4 flex-direction:column flex-direction@sm:row align@sm:start justify-content:space-between">
-      <address class="font-size:h6 color:white">
+<footer class="footer">
+  <div class="wrap">
+    <div class="columns">
+      <address>
         {{ partial "address" . }}
-        <div class="margin-top:u4">
-          Email: <a href="mailto:{{ hugo.Data.meta.email }}" class="color:white">{{ hugo.Data.meta.email }}</a><br />
-          Phone: <a href="tel:{{ hugo.Data.meta.phone_intl }}" class="color:white">{{ hugo.Data.meta.phone }}</a><br />
-          Fax: <a href="fax:{{ hugo.Data.meta.fax_intl }}" class="color:white">{{ hugo.Data.meta.fax }}</a>
+        <div class="details">
+          Email: <a href="mailto:{{ hugo.Data.meta.email }}">{{ hugo.Data.meta.email }}</a><br />
+          Phone: <a href="tel:{{ hugo.Data.meta.phone_intl }}">{{ hugo.Data.meta.phone }}</a><br />
+          Fax: <a href="fax:{{ hugo.Data.meta.fax_intl }}">{{ hugo.Data.meta.fax }}</a>
         </div>
       </address>
 
-      <ul class="color:white font-size:h6 font-size@sm:default">
+      <ul class="hours">
         {{ partial "hours" . }}
       </ul>
     </div>
 
-    <p class="color:white margin-bottom:u6 margin-top:u6">
+    <p class="operator">
       Marine Landing Notary Public is operated by {{ hugo.Data.meta.legal_name }}.
     </p>
 
-    <a href="/" class="display:block media media-size:md margin:auto margin-top:u8 margin-bottom:u6" aria-label="Go to home page">
+    <a href="/" class="logomark" aria-label="Go to home page">
       {{- with resources.Get "images/logomark-white.svg" -}}
         <img src="{{ .RelPermalink }}" width="64" height="64" alt="Marine Landing Notary Public logo" />
       {{- end -}}
     </a>
 
-    <div class="color:white font-size:tiny opacity:5">© 2026 Marine Landing Notary Public. All rights reserved.</div>
+    <div class="copyright">© 2026 Marine Landing Notary Public. All rights reserved.</div>
   </div>
 </footer>

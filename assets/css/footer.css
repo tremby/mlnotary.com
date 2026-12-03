@@ -1,0 +1,59 @@
+.footer {
+  padding-block: var(--u12);
+  background-color: #231e28;
+  color: var(--white);
+
+  a {
+    color: var(--white);
+  }
+
+  .wrap {
+    max-width: max-content;
+    text-align: center;
+  }
+
+  .columns {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--u4);
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      text-align: start;
+    }
+  }
+
+  address {
+    font-size: var(--h6);
+
+    .details {
+      margin-top: var(--u4);
+    }
+  }
+
+  .hours {
+    font-size: var(--h6);
+
+    @media (min-width: 768px) {
+      font-size: 1rem;
+    }
+  }
+
+  .operator {
+    margin-block: var(--u6);
+  }
+
+  .logomark {
+    display: block;
+    width: 3.28rem;
+    height: 3.28rem;
+    max-width: 100%;
+    margin: var(--u8) auto var(--u6);
+  }
+
+  .copyright {
+    font-size: var(--tiny);
+    opacity: 0.5;
+  }
+}
