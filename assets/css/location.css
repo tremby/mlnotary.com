@@ -1,7 +1,6 @@
 .location-main {
   display: flex;
   flex-wrap: wrap;
-  clear: both;
   background-color: var(--white);
 
   .photo-column,

@@ -1,7 +1,6 @@
 .services-hero {
   display: flex;
   flex-wrap: wrap;
-  clear: both;
   background-color: var(--white);
 
   .backdrop {
@@ -73,7 +72,6 @@
   .layout {
     display: flex;
     flex-wrap: wrap;
-    clear: both;
   }
 
   nav,
