@@ -1,0 +1,22 @@
+{{- /*
+  Two teasers for other pages, each paired with a photograph.
+  Takes a dict with `first` and `second`, each with `heading`, `textMd`,
+  `href`, and `label`.
+*/ -}}
+<nav class="two-links" aria-label="Other pages">
+  {{ range $i, $item := slice .first .second }}
+    {{ $position := cond (eq $i 0) "first" "second" }}
+    <article class="text {{ $position }}">
+      <div>
+        <h2>{{ $item.heading }}</h2>
+        <div class="body">
+          {{ $item.textMd | markdownify }}
+        </div>
+        <a href="{{ $item.href }}">{{ $item.label }}</a>
+      </div>
+    </article>
+    <div class="image {{ $position }}">
+      {{ partial (cond (eq $i 0) "twolinks-meetingroom" "twolinks-reception") . }}
+    </div>
+  {{ end }}
+</nav>

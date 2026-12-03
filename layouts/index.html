@@ -167,44 +167,20 @@
     </div>
   </section>
 
-  <nav class="two-links fill:white" aria-label="Other pages">
-    <article class="two-links__text two-links__1 padding:u8 padding@md:u10">
-      <div>
-        <h2 class="font-size:h4 font-weight:regular font-leading:1 margin-bottom:u4">{{ .Params.services.heading }}</h2>
-        <div class="font-size:body max-width:prose margin-bottom:u8">
-          {{ .Params.services.textMd | markdownify }}
-        </div>
-        <a
-          href="/services/"
-          class="font-size:body color:black font-weight:bold"
-        >
-          Explore our services
-        </a>
-      </div>
-    </article>
-    <div class="two-links__image two-links__1">
-      {{ partial "twolinks-meetingroom" . }}
-    </div>
-    <article class="two-links__text two-links__2 padding:u8 padding@md:u10">
-      <div>
-        <h2 class="font-size:h4 font-weight:regular font-leading:1 margin-bottom:u4">
-          {{ .Params.location.heading }}
-        </h2>
-        <div class="font-size:body max-width:prose margin-bottom:u8">
-          {{ .Params.location.textMd | markdownify }}
-        </div>
-        <a
-          href="/location/"
-          class="font-size:body color:black font-weight:bold"
-        >
-          How to find us
-        </a>
-      </div>
-    </article>
-    <div class="two-links__image two-links__2">
-      {{ partial "twolinks-reception" . }}
-    </div>
-  </nav>
+  {{ partial "two-links" (dict
+      "first" (dict
+        "heading" .Params.services.heading
+        "textMd" .Params.services.textMd
+        "href" "/services/"
+        "label" "Explore our services"
+      )
+      "second" (dict
+        "heading" .Params.location.heading
+        "textMd" .Params.location.textMd
+        "href" "/location/"
+        "label" "How to find us"
+      )
+    ) }}
 
   {{ partial "map" . }}
 {{ end }}
