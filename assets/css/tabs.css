@@ -1,0 +1,59 @@
+.tab\/header {
+  display: flex;
+  position: relative;
+  margin: 0;
+  gap: 1.25em;
+  line-height: 1.2;
+}
+.tab\/header .tab\/item {
+  position: relative;
+  padding: var(--tab-item-padding);
+  list-style: none;
+  cursor: pointer;
+}
+.tab\/header .tab\/item::before {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 4px;
+  left: -12px;
+  top: 0;
+  height: 100%;
+  background-color: transparent;
+  transition-property: background-color, transform;
+  transition-duration: 0.3s;
+  transform: scaleY(0.8);
+}
+.tab\/header .tab\/item.is-active::before {
+  background-color: var(--primary-l1);
+  transform: scaleY(1);
+}
+.tab\/header .tab\/item:not(.is-active):hover::before {
+  transition-duration: 0.1s;
+  background-color: var(--primary-l3);
+  transform: scaleY(1);
+}
+.tab\/header .tab\/item,
+.tab\/header .tab\/item:hover {
+  color: inherit;
+  text-decoration: none;
+}
+.tab-position\:left {
+  display: flex;
+}
+.tab-position\:left .tab\/header {
+  flex-direction: column;
+  flex: none;
+}
+.tab-position\:left .tab\/header .tab\/item.is-active {
+  box-shadow: inset 0 0 0 1px var(--border-color);
+}
+.tab\:reset .tab\/header .tab\/item {
+  padding: 0;
+}
+.tab\:reset .tab\/header .tab\/item.is-active {
+  box-shadow: none;
+}
+.tab\:reset .tab\/content .tab\/item {
+  padding: 0;
+}

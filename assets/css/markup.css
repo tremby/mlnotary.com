@@ -1,0 +1,48 @@
+.markup > :is(p, ul) {
+  font-size: var(--h6);
+}
+.markup > h1 {
+  margin-bottom: var(--u6);
+  font-weight: var(--regular);
+  font-size: var(--h2);
+}
+.markup > h2 {
+  margin-top: var(--u8);
+  margin-bottom: var(--u6);
+  font-weight: var(--regular);
+  font-size: var(--h3);
+}
+.markup > h3 {
+  margin-top: var(--u6);
+  margin-bottom: var(--u4);
+  font-weight: var(--regular);
+  font-size: var(--h4);
+}
+.markup > :first-child {
+  margin-top: 0;
+}
+.markup > ul {
+  margin: 0;
+  margin-left: var(--u5);
+  margin-bottom: var(--u6);
+}
+.markup > li {
+  padding-left: var(--u0);
+}
+.markup > ul {
+  list-style-type: disc;
+}
+.markup > blockquote {
+  margin-top: var(--u7);
+  margin-bottom: var(--u7);
+  padding: var(--u4) var(--u7);
+  background: var(--grey-l4);
+  box-shadow: inset 4px 0 0 0 var(--primary);
+}
+.markup > blockquote p {
+  margin: 0;
+  font-size: var(--font-size);
+}
+.markup > blockquote p + p {
+  margin-top: 1em;
+}

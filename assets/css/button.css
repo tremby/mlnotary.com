@@ -1,0 +1,13 @@
+.button {
+  display: inline-block;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  padding: 0.1em 0.75em;
+  border: 2px solid transparent;
+  text-decoration: none;
+  font-weight: var(--bold);
+  color: var(--primary-d1);
+}
+.button:not(:disabled):hover {
+  border-color: var(--primary-l2);
+}

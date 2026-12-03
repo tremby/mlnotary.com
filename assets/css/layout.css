@@ -1,0 +1,66 @@
+.wrap {
+  --wrap-gutter: var(--u6);
+  position: relative;
+  width: 100%;
+  max-width: var(--wrap-width);
+  margin: auto;
+  padding-left: var(--wrap-gutter);
+  padding-right: var(--wrap-gutter);
+}
+.row {
+  clear: both;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+.column\:12 {
+  flex: none;
+  width: 100%;
+}
+.flex {
+  display: flex;
+}
+.grow {
+  flex-grow: 1;
+}
+
+@media (min-width: 768px) {
+  .wrap {
+    padding-left: var(--u12);
+    padding-right: var(--u12);
+  }
+  .column\@sm\:8 {
+    flex: none;
+    width: 66.66667%;
+  }
+  .column\@sm\:6 {
+    flex: none;
+    width: 50%;
+  }
+  .column\@sm\:4 {
+    flex: none;
+    width: 33.33333%;
+  }
+}
+
+@media (min-width: 1140px) {
+  .wrap {
+    padding-left: var(--u13);
+    padding-right: var(--u13);
+  }
+  .column\@md\:6 {
+    flex: none;
+    width: 50%;
+  }
+  .column\@md\:3 {
+    flex: none;
+    width: 25%;
+  }
+}
+
+@media (min-width: 1600px) {
+  .wrap {
+    padding-left: var(--u14);
+    padding-right: var(--u14);
+  }
+}
