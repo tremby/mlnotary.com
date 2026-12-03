@@ -10,7 +10,8 @@
 @import "menu-item.css" layer(components);
 @import "rule.css" layer(components);
 @import "slidemenu.css" layer(components);
-@import "tabs.css" layer(components);
+@import "services.css" layer(components);
+@import "location.css" layer(components);
 @import "header.css" layer(components);
 @import "hero.css" layer(components);
 @import "markup.css" layer(components);

@@ -226,3 +226,12 @@ _::-webkit-full-page-media, _:future,
 .ptt-calculator .breakdown-table .overruled::after {
   content: " [end of stricken text] ";
 }
+
+.calculator-page {
+  padding-block: var(--u12);
+
+  .markup {
+    max-width: var(--prose);
+    margin: auto;
+  }
+}

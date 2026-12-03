@@ -3,15 +3,15 @@
     <h1 class="visually-hidden">{{ .Params.title }}</h1>
   {{ end }}
 
-  <section class="row fill:white">
-    <div class="column:12 column@sm:6 padding:u8 padding@sm:u10 padding-y@sm:u12">
-      <div class="font-weight:light font-leading:1 font-size:h3 font-size@sm:h2 max-width:prose margin:auto text-wrap:balance">
+  <section class="location-main">
+    <div class="photo-column">
+      <div class="headline">
         {{ .Params.headlineMd | markdownify }}
       </div>
-      <span class="rule margin-top:u8"></span>
+      <span class="rule"></span>
       {{ with resources.Get "images/47-print-0151.jpg" }}
         {{ with .Crop "3024x3780 Bottom" }}
-          <figure class="margin-top:u8 margin-x:auto" style="max-width: 560px">
+          <figure style="max-width: 560px">
             <picture>
               {{ $img := . }}
               {{ range slice "avif" "webp" "jpeg" }}
@@ -40,7 +40,7 @@
                   alt="Twin modern buildings, seen from across the street at roof level. The building on the right is numbered 8250. Mountains can be seen in the distance."
                   sizes="auto, (min-width: 1332px) 560px, (min-width: 768px) 40vw, (min-width: 640px) 560px, 79vw"
                   loading="eager"
-                  class="force-lqip border-radius:u1 width:100%"
+                  class="force-lqip"
                   style="{{ partial "lqip-style-rule.html" . | safeCSS }}"
                 >
               {{ end }}
@@ -50,8 +50,8 @@
         {{ end }}
       {{ end }}
     </div>
-    <div class="column:12 column@sm:6 padding:u8 padding@sm:u10 padding-y@sm:u12 font-size:h6">
-      <div class="margin-bottom:10 max-width:prose">
+    <div class="text-column">
+      <div>
         <div class="markup">
           {{ .Content }}
           <h2>Opening hours</h2>

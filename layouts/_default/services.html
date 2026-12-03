@@ -1,6 +1,6 @@
 {{ define "main" }}
-  <section class="row fill:white">
-    <div class="column:12 hero:services">
+  <section class="services-hero">
+    <div class="backdrop">
       {{ with resources.Get "images/Upper Left Photography - Marine Landing Notary-1.jpg" }}
         {{ $5_6 := .Crop "2881x3457 Center" }}
         {{ $5_4 := .Crop "4080x3264 Center" }}
@@ -150,44 +150,44 @@
               alt=""
               loading="eager"
               sizes="auto, 100vw"
-              class="force-lqip with-purple-overlay object-fit:cover inset:0 position:absolute width:100% height:100%"
+              class="force-lqip"
               style="{{ partial "lqip-style-rule.html" . | safeCSS }}"
             >
           {{ end }}
         </picture>
       {{ end }}
-      <div class="purple-overlay"></div>
+      <div class="overlay"></div>
       {{ $hero := (site.GetPage "/services").Params.hero }}
       <div class="wrap">
-        <div class="margin:auto align:center padding-x:3 padding-y:u10 padding-y@sm:u13 position:relative">
-          <p class="color:white margin-bottom:3">{{ $hero.heading }}</p>
+        <div class="content">
+          <p class="kicker">{{ $hero.heading }}</p>
 
-          <p class="max-width:prose margin:auto text-wrap:balance font-weight:light font-leading:1 font-size:h3 font-size@sm:h2 color:white margin-bottom:u10">
+          <p class="lede">
             {{ $hero.textMd | markdownify }}
           </p>
-          <span class="rule fill:white margin:auto"></span>
+          <span class="rule"></span>
         </div>
       </div>
     </div>
   </section>
 
-  <section>
-    <div class="wrap max-width:100% overflow:hidden padding-left:u0 padding-right:u0">
-      <div class="tab-position:left tab:reset tab:services row">
-        <nav aria-label="Services navigation" class="column:12 column@sm:4 fill:grey-l5 padding:u8 padding@sm:u10 padding@md:u12">
-          <ul class="tab/header">
+  <section class="services-body">
+    <div class="wrap">
+      <div class="layout">
+        <nav aria-label="Services navigation">
+          <ul>
             {{ $page := .Page }}
             {{ range site.Menus.services }}
               <li>
-                <a href="{{ .URL }}#content" class="tab/item font-size:h5 font-size@sm:h4 {{ if $page.IsMenuCurrent .Menu . }}is-active{{ end }}">{{ .Name }}</a>
+                <a href="{{ .URL }}#content" {{ if $page.IsMenuCurrent .Menu . }}class="is-active"{{ end }}>{{ .Name }}</a>
               </li>
             {{ end }}
           </ul>
         </nav>
 
-        <div class="column:12 column@sm:8 fill:white padding:u8 padding@sm:u10 padding@md:u12" id="content">
-          <div class="tab/item">
-            <article class="max-width:prose markup">
+        <div class="content" id="content">
+          <div>
+            <article class="markup">
               {{ .Content }}
               {{ partial "call-cta.html" .Page.Params.callCta }}
             </article>
