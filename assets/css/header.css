@@ -75,12 +75,4 @@
   .header\/logo img {
     width: 269px;
   }
-  .header\/content\:left {
-    padding: var(--u8) var(--u10);
-  }
-  .header\/content\:right {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-  }
 }

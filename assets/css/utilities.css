@@ -16,9 +16,6 @@
 .position\:absolute {
   position: absolute !important;
 }
-.color\:primary {
-  color: var(--primary) !important;
-}
 .color\:white {
   color: var(--white) !important;
 }
@@ -34,23 +31,11 @@
 .fill\:grey-l5 {
   background-color: var(--grey-l5) !important;
 }
-.fill\:primary-l5 {
-  background-color: var(--primary-l5) !important;
-}
-.fill-size\:cover {
-  background-size: cover !important;
-}
-.fill-position\:center-center {
-  background-position: 50% !important;
-}
 .align\:left {
   text-align: left !important;
 }
 .align\:center {
   text-align: center !important;
-}
-.align-content {
-  align-content: stretch;
 }
 .align-items\:center {
   align-items: center !important;
@@ -99,9 +84,6 @@
   margin-top: var(--u8) !important;
   margin-bottom: var(--u8) !important;
 }
-.padding\:u12 {
-  padding: var(--u12) !important;
-}
 .padding\:u10 {
   padding: var(--u10) !important;
 }
@@ -137,10 +119,6 @@
 .padding-y\:u12 {
   padding-top: var(--u12) !important;
   padding-bottom: var(--u12) !important;
-}
-.padding-y\:u13 {
-  padding-top: var(--u13) !important;
-  padding-bottom: var(--u13) !important;
 }
 .padding-top\:u10 {
   padding-top: var(--u10) !important;

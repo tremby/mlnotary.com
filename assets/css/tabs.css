@@ -54,6 +54,3 @@
 .tab\:reset .tab\/header .tab\/item.is-active {
   box-shadow: none;
 }
-.tab\:reset .tab\/content .tab\/item {
-  padding: 0;
-}
