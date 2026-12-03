@@ -1,20 +1,24 @@
-@import "lrlqip/decoder/decoder.css";
+@layer tokens, base, layout, components, utilities;
+
+@import "lrlqip/decoder/decoder.css" layer(base);
 @import "fonts.css";
-@import "tokens.css";
-@import "base.css";
-@import "layout.css";
-@import "objects.css";
-@import "slidemenu.css";
-@import "tabs.css";
-@import "header.css";
-@import "hero.css";
-@import "markup.css";
-@import "map.css";
-@import "ptt-calculator.css";
-@import "input-spinner.css";
-@import "two-links.css";
-@import "button.css";
-@import "call-cta.css";
-@import "tel-popover.css";
-@import "skip-link.css";
-@import "utilities.css";
+@import "tokens.css" layer(tokens);
+@import "base.css" layer(base);
+@import "layout.css" layer(layout);
+
+@import "objects.css" layer(components);
+@import "slidemenu.css" layer(components);
+@import "tabs.css" layer(components);
+@import "header.css" layer(components);
+@import "hero.css" layer(components);
+@import "markup.css" layer(components);
+@import "map.css" layer(components);
+@import "ptt-calculator.css" layer(components);
+@import "input-spinner.css" layer(components);
+@import "two-links.css" layer(components);
+@import "button.css" layer(components);
+@import "call-cta.css" layer(components);
+@import "tel-popover.css" layer(components);
+@import "skip-link.css" layer(components);
+
+@import "utilities.css" layer(utilities);
