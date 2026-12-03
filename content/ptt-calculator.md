@@ -19,7 +19,7 @@ If you're a first-time home buyer, or the home is newly built,
 you might qualify for an exemption.
 Depending on the value of the home this can save you a lot of money!
 
-{{< ptt-calculator class="margin-y:u8" >}}
+{{< ptt-calculator >}}
 
 ## FAQ
 
