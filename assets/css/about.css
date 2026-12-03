@@ -1,0 +1,47 @@
+.about-main {
+  display: flex;
+  flex-wrap: wrap;
+  clear: both;
+  background-color: var(--white);
+
+  .photo-column,
+  .text-column {
+    flex: none;
+    width: 100%;
+    padding: var(--u8) var(--u10) var(--u10);
+
+    @media (min-width: 768px) {
+      width: 50%;
+    }
+  }
+
+  .headline {
+    max-width: var(--prose);
+    margin: auto;
+    font-size: var(--h2);
+    font-weight: var(--light);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .rule {
+    margin-top: var(--u8);
+  }
+
+  figure {
+    margin: var(--u8) auto 0;
+
+    img {
+      width: 100%;
+      border-radius: var(--u1);
+    }
+  }
+
+  .text-column {
+    font-size: var(--h6);
+
+    .markup {
+      max-width: var(--prose);
+    }
+  }
+}

@@ -3,16 +3,16 @@
     <h1 class="visually-hidden">{{ .Params.title }}</h1>
   {{ end }}
 
-  <section class="row fill:white">
-    <div class="column:12 column@sm:6 padding:u10 padding-top:u8">
-      <div class="font-weight:light font-height:1.2 font-size:h2 font-size@sm:h2 max-width:prose margin:auto text-wrap:balance">
+  <section class="about-main">
+    <div class="photo-column">
+      <div class="headline">
         {{ .Params.headlineMd | markdownify }}
       </div>
-      <span class="rule margin-top:u8"></span>
+      <span class="rule"></span>
       {{ with resources.Get "images/261022-MLNotary-Final-6144px-0012.jpg" }}
         {{ with partial "crop-offset.html" (slice . "3994x3994+102+264") }}
           {{ $img := . }}
-          <figure class="margin-top:u8 margin-x:auto" style="max-width: 460px">
+          <figure style="max-width: 460px">
             <picture>
               {{ range slice "avif" "webp" "jpeg" }}
                 {{ $format := . }}
@@ -40,7 +40,7 @@
                   alt="An Asian man with glasses smiles at the camera. He wears a blue suit with a white shirt and a blue tie. His dark hair is cropped short on the sides, and is longer on top, styled to the side."
                   sizes="auto, (min-width: 1140px) 460px, (min-width: 768px) 40vw, (min-width: 536px) 460px, 79vw"
                   loading="eager"
-                  class="force-lqip border-radius:u1 width:100%"
+                  class="force-lqip"
                   style="{{ partial "lqip-style-rule.html" . | safeCSS }}"
                 >
               {{ end }}
@@ -50,8 +50,8 @@
         {{ end }}
       {{ end }}
     </div>
-    <div class="column:12 column@sm:6 padding:u10 padding-top:u8 font-size:h6">
-      <div class="max-width:prose markup">
+    <div class="text-column">
+      <div class="markup">
         {{ .Content }}
       </div>
     </div>

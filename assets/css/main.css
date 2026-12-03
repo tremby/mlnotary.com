@@ -13,7 +13,8 @@
 @import "services.css" layer(components);
 @import "location.css" layer(components);
 @import "header.css" layer(components);
-@import "hero.css" layer(components);
+@import "home.css" layer(components);
+@import "about.css" layer(components);
 @import "markup.css" layer(components);
 @import "map.css" layer(components);
 @import "ptt-calculator.css" layer(components);

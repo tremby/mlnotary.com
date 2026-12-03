@@ -3,19 +3,19 @@
     <h1 class="visually-hidden">{{ hugo.Data.meta.title }}</h1>
   {{ end }}
 
-  <section class="hero">
-    <div class="hero/content padding-top:u10 padding-bottom:u12 padding-top@md:u12 padding-bottom@md:u13 align:left align:center">
+  <section class="home-hero">
+    <div class="content">
       <div class="wrap">
-        <div class="font-weight:regular font-weight@sm:light font-size:h4 font-size@sm:h2 font-height:1.1 margin:auto max-width:prose text-wrap:balance">
+        <div class="title">
           {{ .Params.heroTitleMd | markdownify }}
         </div>
       </div>
     </div>
   </section>
 
-  <section>
-    <div class="row fill:white">
-      <div class="display:none display@md:block column:12 column@md:3 position:relative">
+  <section class="home-band">
+    <div>
+      <div class="photo">
         {{ with resources.Get "images/Upper Left Photography - Marine Landing Notary-8.jpg" }}
           {{ $2_5 := .Crop "1572x3930 Left" }}
           {{ $7_10 := .Crop "2751x3930 Left" }}
@@ -70,7 +70,7 @@
             {{ end }}
             {{ with $2_5 }}
               <img
-                class="force-lqip position:absolute inset:0 width:100% height:100% object-fit:cover"
+                class="force-lqip"
                 src="{{ .RelPermalink }}"
                 width="{{ .Width }}"
                 height="{{ .Height }}"
@@ -83,20 +83,20 @@
           </picture>
         {{ end }}
       </div>
-      <div class="column:12 column@md:6 padding-y:u8 padding-y@sm:u12 padding-x:u8 fill:primary">
-        <div class="align:center padding-y:u6">
-          <span class="rule margin-bottom:u6 fill:white margin:auto"></span>
-          <blockquote class="margin:auto max-width:prose text-wrap:balance font-size:h5 font-size@sm:h3 font-weight:regular font-leading:2 color:white margin-bottom:u8">
+      <div class="quote-panel">
+        <div>
+          <span class="rule"></span>
+          <blockquote>
             {{ .Params.quoteMd | markdownify }}
           </blockquote>
 
-          <p class="color:white">
+          <p>
             Jonathan Wong<br />
-            <span class="opacity:6">Marine Landing Notary Public</span>
+            <span class="org">Marine Landing Notary Public</span>
           </p>
         </div>
       </div>
-      <div class="display:none display@md:block column:12 column@md:3 position:relative">
+      <div class="photo">
         {{ with resources.Get "images/Upper Left Photography - Marine Landing Notary-11.jpg" }}
           {{ $2_5 := partial "crop-offset.html" (slice . "1632x4080+916+0") }}
           {{ $7_10 := partial "crop-offset.html" (slice . "2846x4080+406+0") }}
@@ -151,7 +151,7 @@
             {{ end }}
             {{ with $2_5 }}
               <img
-                class="force-lqip position:absolute inset:0 width:100% height:100% object-fit:cover"
+                class="force-lqip"
                 src="{{ .RelPermalink }}"
                 width="{{ .Width }}"
                 height="{{ .Height }}"
