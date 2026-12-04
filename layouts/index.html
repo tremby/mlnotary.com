@@ -4,12 +4,250 @@
   {{ end }}
 
   <section class="home-hero">
-    <div class="content">
+    <div class="backdrop">
+      {{ with resources.Get "images/44-print-0148.jpg" }}
+        {{ $10_9 := partial "crop-offset.html" (slice . "2320x2088+1474+0") }}
+        {{ $4_3 := partial "crop-offset.html" (slice . "2920x2190+499+0") }}
+        {{ $16_9 := partial "crop-offset.html" (slice . "3534x1988+118+63") }}
+        {{ $2_1 := partial "crop-offset.html" (slice . "4008x2004+0+90") }}
+        {{ $3_1 := partial "crop-offset.html" (slice . "4008x1336+0+304") }}
+        {{ $4_1 := partial "crop-offset.html" (slice . "4008x1002+0+433") }}
+        {{ $6_1 := partial "crop-offset.html" (slice . "4008x668+0+476") }}
+
+        <picture>
+          <!-- 6:1 -->
+          {{ range slice "avif" "webp" "jpeg" }}
+            {{ $format := . }}
+            {{ with $6_1 }}
+              <source
+                media="(min-width: 1640px)"
+                type="image/{{ $format }}"
+                srcset="
+                  {{ with .Resize (printf "%dx %s" 1920 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 2560 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 3840 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                "
+                width="{{ .Width }}"
+                height="{{ .Height }}"
+              >
+            {{ end }}
+          {{ end }}
+
+          <!-- 4:1 wide -->
+          {{ range slice "avif" "webp" "jpeg" }}
+            {{ $format := . }}
+            {{ with $4_1 }}
+              <source
+                media="(min-width: 1200px)"
+                type="image/{{ $format }}"
+                srcset="
+                  {{ with .Resize (printf "%dx %s" 1004 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 1280 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 1506 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 1920 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 2008 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 2560 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                "
+                width="{{ .Width }}"
+                height="{{ .Height }}"
+              >
+            {{ end }}
+          {{ end }}
+
+          <!-- 3:1 wide -->
+          {{ range slice "avif" "webp" "jpeg" }}
+            {{ $format := . }}
+            {{ with $3_1 }}
+              <source
+                media="(min-width: 1140px)"
+                type="image/{{ $format }}"
+                srcset="
+                  {{ with .Resize (printf "%dx %s" 744 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 1116 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 1170 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 1488 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 1755 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 2340 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                "
+                width="{{ .Width }}"
+                height="{{ .Height }}"
+              >
+            {{ end }}
+          {{ end }}
+
+          <!-- 4:1 narrow -->
+          {{ range slice "avif" "webp" "jpeg" }}
+            {{ $format := . }}
+            {{ with $4_1 }}
+              <source
+                media="(min-width: 868px)"
+                type="image/{{ $format }}"
+                srcset="
+                  {{ with .Resize (printf "%dx %s" 1004 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 1280 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 1506 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 1920 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 2008 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 2560 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                "
+                width="{{ .Width }}"
+                height="{{ .Height }}"
+              >
+            {{ end }}
+          {{ end }}
+
+          <!-- 3:1 narrow -->
+          {{ range slice "avif" "webp" "jpeg" }}
+            {{ $format := . }}
+            {{ with $3_1 }}
+              <source
+                media="(min-width: 620px)"
+                type="image/{{ $format }}"
+                srcset="
+                  {{ with .Resize (printf "%dx %s" 744 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 1116 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 1170 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 1488 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 1755 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 2340 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                "
+                width="{{ .Width }}"
+                height="{{ .Height }}"
+              >
+            {{ end }}
+          {{ end }}
+
+          <!-- 2:1 -->
+          {{ range slice "avif" "webp" "jpeg" }}
+            {{ $format := . }}
+            {{ with $2_1 }}
+              <source
+                media="(min-width: 590px)"
+                type="image/{{ $format }}"
+                srcset="
+                  {{ with .Resize (printf "%dx %s" 605 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 908 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 1210 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                "
+                width="{{ .Width }}"
+                height="{{ .Height }}"
+              >
+            {{ end }}
+          {{ end }}
+
+          <!-- 16:9 -->
+          {{ range slice "avif" "webp" "jpeg" }}
+            {{ $format := . }}
+            {{ with $16_9 }}
+              <source
+                media="(min-width: 490px)"
+                type="image/{{ $format }}"
+                srcset="
+                  {{ with .Resize (printf "%dx %s" 540 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 810 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 1080 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                "
+                width="{{ .Width }}"
+                height="{{ .Height }}"
+              >
+            {{ end }}
+          {{ end }}
+
+          <!-- 4:3 -->
+          {{ range slice "avif" "webp" "jpeg" }}
+            {{ $format := . }}
+            {{ with $4_3 }}
+              <source
+                media="(min-width: 400px)"
+                type="image/{{ $format }}"
+                srcset="
+                  {{ with .Resize (printf "%dx %s" 445 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 668 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 890 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                "
+                width="{{ .Width }}"
+                height="{{ .Height }}"
+              >
+            {{ end }}
+          {{ end }}
+
+          <!-- 10:9 -->
+          {{ range slice "avif" "webp" "jpeg" }}
+            {{ $format := . }}
+            {{ with $10_9 }}
+              <source
+                type="image/{{ $format }}"
+                srcset="
+                  {{ with .Resize (printf "%dx %s" 375 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 563 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                  {{ with .Resize (printf "%dx %s" 750 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+                "
+                width="{{ .Width }}"
+                height="{{ .Height }}"
+              >
+            {{ end }}
+          {{ end }}
+
+          <!-- fallback -->
+          {{ with $10_9.Resize "375x jpeg" }}
+            <img
+              src="{{ .RelPermalink }}"
+              width="{{ .Width }}"
+              height="{{ .Height }}"
+              alt=""
+              loading="eager"
+              sizes="auto, 100vw"
+              class="force-lqip"
+              style="{{ partial "lqip-style-rule.html" . | safeCSS }}"
+            >
+          {{ end }}
+        </picture>
+      {{ end }}
+      <div class="overlay"></div>
+      {{ $hero := (site.GetPage "/services").Params.hero }}
       <div class="wrap">
-        <div class="title">
-          {{ .Params.heroTitleMd | markdownify }}
+        <div class="content">
+          <p class="headline">{{ .Params.hero.headline }}</p>
+          <div class="intro">
+            {{ .Params.hero.introMd | markdownify }}
+          </div>
+          <div class="ctas">
+            <a href="tel:{{ hugo.Data.meta.phone_intl }}" class="button big">
+              {{ partial "phone-icon.html" }}
+              Call {{ hugo.Data.meta.phone }}
+            </a>
+            <a href="mailto:{{ hugo.Data.meta.email }}">
+              Email us
+            </a>
+          </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="cards-section">
+    <div class="cards">
+      {{ range .Params.cards }}
+        <article class="card">
+          <h2 class="heading">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              {{ .iconPaths | safeHTML }}
+            </svg>
+            {{ .heading }}
+          </h2>
+          {{ .textMd | markdownify }}
+          <ul class="links">
+            {{ range .links }}
+              <li>
+                <a href={{ .href }}>
+                  {{ .label }}
+                  <span>&rarr;</span>
+                </a>
+              </li>
+            {{ end }}
+          </ul>
+        </article>
+      {{ end }}
     </div>
   </section>
 
