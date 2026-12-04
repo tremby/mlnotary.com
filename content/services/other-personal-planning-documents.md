@@ -18,8 +18,6 @@ menus:
     name: Other personal planning documents
 ---
 
-# Other personal planning documents
-
 > Although B.C. doesn't use "living wills," advance directives and substitute decision-making agreements
 > like representation agreements can serve a similar purpose. In a medical crisis, these documents will
 > allow the person of your choice to make important health care decisions for you, if you're not able to

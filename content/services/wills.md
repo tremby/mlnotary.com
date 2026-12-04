@@ -18,8 +18,6 @@ menus:
     name: Wills and estate planning
 ---
 
-# Wills and estate planning services
-
 > Making a will is an important part of planning for your family's future.
 > If you die without a will, your property will be divided according to BC law, and the costs to administer your estate will increase.
 > You'll also be giving up the right to appoint the guardian of your choice for any children in your care.

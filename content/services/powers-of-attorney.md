@@ -20,8 +20,6 @@ menus:
     name: Powers of attorney
 ---
 
-# Powers of attorney services
-
 A power of attorney (also known in its shortened form as POA) is a personal planning document which
 authorizes another person (attorney) to act on their behalf. There are different types of powers of
 attorney (general, enduring, specific), each of which is used in differing circumstances.

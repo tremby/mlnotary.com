@@ -1,173 +1,8 @@
 {{ define "main" }}
-  <section class="services-hero">
-    <div class="backdrop">
-      {{ with resources.Get "images/Upper Left Photography - Marine Landing Notary-1.jpg" }}
-        {{ $5_6 := .Crop "2881x3457 Center" }}
-        {{ $5_4 := .Crop "4080x3264 Center" }}
-        {{ $7_5 := .Crop "4080x2914 Center" }}
-        {{ $2_1 := .Crop "4080x2040 Center" }}
-        {{ $3_1 := partial "crop-offset.html" (slice . "4080x1316+0+1428") }}
-        {{ $4_1 := partial "crop-offset.html" (slice . "4080x1020+0+1618") }}
-
-        <picture>
-          <!-- 4:1 -->
-          {{ range slice "avif" "webp" "jpeg" }}
-            {{ $format := . }}
-            {{ with $4_1 }}
-              <source
-                media="(min-width: 1722px)"
-                type="image/{{ $format }}"
-                srcset="
-                  {{ with .Resize (printf "%dx %s" 1968 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                  {{ with .Resize (printf "%dx %s" 2952 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                  {{ with .Resize (printf "%dx %s" 3936 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                "
-                width="{{ .Width }}"
-                height="{{ .Height }}"
-              >
-            {{ end }}
-          {{ end }}
-
-          <!-- 3:1 -->
-          {{ range slice "avif" "webp" "jpeg" }}
-            {{ $format := . }}
-            {{ with $3_1 }}
-              <source
-                media="(min-width: 1250px)"
-                type="image/{{ $format }}"
-                srcset="
-                  {{ with .Resize (printf "%dx %s" 1476 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                  {{ with .Resize (printf "%dx %s" 2214 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                  {{ with .Resize (printf "%dx %s" 2952 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                "
-                width="{{ .Width }}"
-                height="{{ .Height }}"
-              >
-            {{ end }}
-          {{ end }}
-
-          <!-- 2:1 wide -->
-          {{ range slice "avif" "webp" "jpeg" }}
-            {{ $format := . }}
-            {{ with $2_1 }}
-              <source
-                media="(min-width: 896px)"
-                type="image/{{ $format }}"
-                srcset="
-                  {{ with .Resize (printf "%dx %s" 640 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                  {{ with .Resize (printf "%dx %s" 960 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                  {{ with .Resize (printf "%dx %s" 1024 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                  {{ with .Resize (printf "%dx %s" 1280 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                  {{ with .Resize (printf "%dx %s" 1536 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                  {{ with .Resize (printf "%dx %s" 2048 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                "
-                width="{{ .Width }}"
-                height="{{ .Height }}"
-              >
-            {{ end }}
-          {{ end }}
-
-          <!-- 7:5 -->
-          {{ range slice "avif" "webp" "jpeg" }}
-            {{ $format := . }}
-            {{ with $7_5 }}
-              <source
-                media="(min-width: 704px)"
-                type="image/{{ $format }}"
-                srcset="
-                  {{ with .Resize (printf "%dx %s" 768 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                  {{ with .Resize (printf "%dx %s" 1152 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                  {{ with .Resize (printf "%dx %s" 1536 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                "
-                width="{{ .Width }}"
-                height="{{ .Height }}"
-              >
-            {{ end }}
-          {{ end }}
-
-          <!-- 2:1 narrow -->
-          {{ range slice "avif" "webp" "jpeg" }}
-            {{ $format := . }}
-            {{ with $2_1 }}
-              <source
-                media="(min-width: 480px)"
-                type="image/{{ $format }}"
-                srcset="
-                  {{ with .Resize (printf "%dx %s" 640 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                  {{ with .Resize (printf "%dx %s" 960 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                  {{ with .Resize (printf "%dx %s" 1024 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                  {{ with .Resize (printf "%dx %s" 1280 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                  {{ with .Resize (printf "%dx %s" 1536 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                  {{ with .Resize (printf "%dx %s" 2048 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                "
-                width="{{ .Width }}"
-                height="{{ .Height }}"
-              >
-            {{ end }}
-          {{ end }}
-
-          <!-- 5:4 -->
-          {{ range slice "avif" "webp" "jpeg" }}
-            {{ $format := . }}
-            {{ with $5_4 }}
-              <source
-                media="(min-width: 397px)"
-                type="image/{{ $format }}"
-                srcset="
-                  {{ with .Resize (printf "%dx %s" 420 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                  {{ with .Resize (printf "%dx %s" 630 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                  {{ with .Resize (printf "%dx %s" 840 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                "
-                width="{{ .Width }}"
-                height="{{ .Height }}"
-              >
-            {{ end }}
-          {{ end }}
-
-          <!-- 5:6 -->
-          {{ range slice "avif" "webp" "jpeg" }}
-            {{ $format := . }}
-            {{ with $5_6 }}
-              <source
-                type="image/{{ $format }}"
-                srcset="
-                  {{ with .Resize (printf "%dx %s" 375 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                  {{ with .Resize (printf "%dx %s" 562 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                  {{ with .Resize (printf "%dx %s" 750 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                "
-                width="{{ .Width }}"
-                height="{{ .Height }}"
-              >
-            {{ end }}
-          {{ end }}
-
-          <!-- fallback -->
-          {{ with $5_6.Resize "375x jpeg" }}
-            <img
-              src="{{ .RelPermalink }}"
-              width="{{ .Width }}"
-              height="{{ .Height }}"
-              alt=""
-              loading="eager"
-              sizes="auto, 100vw"
-              class="force-lqip"
-              style="{{ partial "lqip-style-rule.html" . | safeCSS }}"
-            >
-          {{ end }}
-        </picture>
-      {{ end }}
-      <div class="overlay"></div>
-      {{ $hero := (site.GetPage "/services").Params.hero }}
-      <div class="wrap">
-        <div class="content">
-          <p class="kicker">{{ $hero.heading }}</p>
-
-          <p class="lede">
-            {{ $hero.textMd | markdownify }}
-          </p>
-          <span class="rule"></span>
-        </div>
-      </div>
+  <section class="services-masthead">
+    <div class="wrap">
+      <p class="services-eyebrow"><a href="/services/">Our services</a></p>
+      <h1>{{ .Title }}</h1>
     </div>
   </section>
 
@@ -179,13 +14,13 @@
             {{ $page := .Page }}
             {{ range site.Menus.services }}
               <li>
-                <a href="{{ .URL }}#content" {{ if $page.IsMenuCurrent .Menu . }}class="is-active"{{ end }}>{{ .Name }}</a>
+                <a href="{{ .URL }}" {{ if $page.IsMenuCurrent .Menu . }}class="is-active"{{ end }}>{{ .Name }}</a>
               </li>
             {{ end }}
           </ul>
         </nav>
 
-        <div class="content" id="content">
+        <div class="content">
           <div>
             <article class="markup">
               {{ .Content }}
