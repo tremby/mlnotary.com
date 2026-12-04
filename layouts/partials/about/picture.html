@@ -1,0 +1,44 @@
+{{- /*
+  Responsive picture from an image in assets/images.
+  Takes a dict with `image` (file name), optional `crop` (geometry for
+  crop-offset.html), `widths`, `sizes`, `alt`, and optional `loading`
+  (default lazy).
+*/ -}}
+{{ $opts := . }}
+{{ with resources.Get (printf "images/%s" $opts.image) }}
+  {{ $img := . }}
+  {{ with $opts.crop }}
+    {{ $img = partial "crop-offset.html" (slice $img .) }}
+  {{ end }}
+  {{ $widths := $opts.widths | default (slice 240 360 480 720 960) }}
+  <picture>
+    {{ range slice "avif" "webp" }}
+      {{ $format := . }}
+      <source
+        type="image/{{ $format }}"
+        srcset="
+          {{ range $widths }}
+            {{ with $img.Resize (printf "%dx %s" . $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+          {{ end }}
+        "
+      >
+    {{ end }}
+    {{ with $img.Resize (printf "%dx jpeg" (index $widths 0)) }}
+      <img
+        src="{{ .RelPermalink }}"
+        srcset="
+          {{ range $widths }}
+            {{ with $img.Resize (printf "%dx jpeg" .) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+          {{ end }}
+        "
+        sizes="auto, {{ $opts.sizes }}"
+        width="{{ .Width }}"
+        height="{{ .Height }}"
+        alt="{{ $opts.alt }}"
+        loading="{{ $opts.loading | default "lazy" }}"
+        class="force-lqip"
+        style="{{ partial "lqip-style-rule.html" . | safeCSS }}"
+      >
+    {{ end }}
+  </picture>
+{{ end }}
