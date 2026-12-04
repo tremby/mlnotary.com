@@ -103,9 +103,19 @@
     padding: var(--u5) var(--u4) var(--u2);
 
     .heading {
+      display: flex;
+      gap: var(--u2);
+      align-items: center;
+
       font-size: var(--h5);
       font-weight: normal;
       color: var(--primary-d3);
+
+      svg {
+        color: var(--primary);
+        width: 1.4em;
+        height: 1.4em;
+      }
     }
 
     .links {
