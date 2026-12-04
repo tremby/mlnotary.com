@@ -10,6 +10,24 @@ headlineMd: |
   we want all our clients to be confident
   that their legal needs are met while being delivered
   at the highest quality.
+teaser:
+  textMd: |
+    We strive to serve all our customers in the highest regard.
+    We want customers to leave with confidence that
+    their documents and plans are cared for,
+    delivering the highest quality of service to our community.
+  label: Learn about us
+  image:
+    src: images/Upper Left Photography - Marine Landing Notary-7.jpg
+    alt: >-
+      A modern reception area with a long marble desk, wood-paneled walls,
+      warm ceiling lighting, and a sign for Marine Landing Notary Public.
+      The space feels calm and professional.
+    position: right center
+    crops:
+      tall: 1964x3928+1870+0
+      square: 3928x3928 Right
+      wide: 4080x2295+0+640
 weight: 30
 menus:
   main:

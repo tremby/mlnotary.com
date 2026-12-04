@@ -1,0 +1,72 @@
+{{- /*
+  Responsive picture for one of the two-links teasers.
+
+  Takes the `image` dict from a page's `teaser` front matter:
+
+  - `src`: path under assets
+  - `alt`: alt text
+  - `position` (optional): CSS object-position
+  - `crops`: `tall` (1:2), `square`, and `wide` (16:9), each either
+    `WIDTHxHEIGHT ANCHOR` (as for Hugo's Crop) or `WIDTHxHEIGHT+X+Y` (as for
+    the crop-offset partial)
+*/ -}}
+{{ $spec := . }}
+{{ with resources.Get $spec.src }}
+  {{ $source := . }}
+  {{ $crops := dict }}
+  {{ range $name, $geometry := $spec.crops }}
+    {{ $cropped := "" }}
+    {{ if strings.Contains $geometry "+" }}
+      {{ $cropped = partial "crop-offset.html" (slice $source $geometry) }}
+    {{ else }}
+      {{ $cropped = $source.Crop $geometry }}
+    {{ end }}
+    {{ $crops = merge $crops (dict $name $cropped) }}
+  {{ end }}
+
+  {{ $wideWidths := slice 375 640 768 1024 1152 1536 }}
+  {{ $squareWidths := slice 580 870 1160 }}
+  {{ $tallWidths := slice 285 428 570 }}
+
+  {{ $sources := slice
+    (dict "media" "(min-width: 2400px)" "image" $crops.wide "widths" $wideWidths)
+    (dict "media" "(min-width: 1400px)" "image" $crops.square "widths" $squareWidths)
+    (dict "media" "(min-width: 1140px)" "image" $crops.tall "widths" $tallWidths)
+    (dict "media" "(min-width: 768px)" "image" $crops.square "widths" $squareWidths)
+    (dict "media" "" "image" $crops.wide "widths" $wideWidths)
+  }}
+
+  <picture>
+    {{ range $sources }}
+      {{ $s := . }}
+      {{ range slice "avif" "webp" "jpeg" }}
+        {{ $format := . }}
+        <source
+          {{ with $s.media }}media="{{ . }}"{{ end }}
+          type="image/{{ $format }}"
+          srcset="
+            {{ range $s.widths }}
+              {{ with $s.image.Resize (printf "%dx %s" . $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+            {{ end }}
+          "
+          width="{{ $s.image.Width }}"
+          height="{{ $s.image.Height }}"
+        >
+      {{ end }}
+    {{ end }}
+
+    {{ with $crops.wide.Resize "375x jpeg" }}
+      <img
+        src="{{ .RelPermalink }}"
+        width="{{ .Width }}"
+        height="{{ .Height }}"
+        loading="lazy"
+        sizes="auto"
+        alt="{{ $spec.alt }}"
+        style="{{ with $spec.position }}object-position: {{ . }}; {{ end }}{{ partial "lqip-style-rule.html" . | safeCSS }}"
+      >
+    {{ end }}
+  </picture>
+{{ else }}
+  {{ errorf "Teaser image %q not found" $spec.src }}
+{{ end }}

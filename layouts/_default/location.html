@@ -65,18 +65,5 @@
 
   {{ partial "map" . }}
 
-  {{ partial "two-links" (dict
-      "first" (dict
-        "heading" .Params.services.heading
-        "textMd" .Params.services.textMd
-        "href" "/services/"
-        "label" "Explore our services"
-      )
-      "second" (dict
-        "heading" .Params.about.heading
-        "textMd" .Params.about.textMd
-        "href" "/about/"
-        "label" "Learn about us"
-      )
-    ) }}
+  {{ partial "two-links" . }}
 {{ end }}

@@ -167,20 +167,7 @@
     </div>
   </section>
 
-  {{ partial "two-links" (dict
-      "first" (dict
-        "heading" .Params.services.heading
-        "textMd" .Params.services.textMd
-        "href" "/services/"
-        "label" "Explore our services"
-      )
-      "second" (dict
-        "heading" .Params.location.heading
-        "textMd" .Params.location.textMd
-        "href" "/location/"
-        "label" "How to find us"
-      )
-    ) }}
+  {{ partial "two-links" . }}
 
   {{ partial "map" . }}
 {{ end }}

@@ -1,22 +1,42 @@
 {{- /*
   Two teasers for other pages, each paired with a photograph.
-  Takes a dict with `first` and `second`, each with `heading`, `textMd`,
-  `href`, and `label`.
+
+  Takes the current page, and renders the pages listed (by path) in its
+  `teasers` front matter, if any. Each linked page supplies its own content
+  via its `teaser` front matter:
+
+  - `heading` (optional): defaults to the page's title
+  - `textMd`
+  - `label`: link text
+  - `image`: see the teaser-image partial
 */ -}}
-<nav class="two-links" aria-label="Other pages">
-  {{ range $i, $item := slice .first .second }}
-    {{ $position := cond (eq $i 0) "first" "second" }}
-    <article class="text {{ $position }}">
-      <div>
-        <h2>{{ $item.heading }}</h2>
-        <div class="body">
-          {{ $item.textMd | markdownify }}
-        </div>
-        <a href="{{ $item.href }}">{{ $item.label }}</a>
-      </div>
-    </article>
-    <div class="image {{ $position }}">
-      {{ partial (cond (eq $i 0) "twolinks-meetingroom" "twolinks-reception") . }}
-    </div>
+{{ with .Params.teasers }}
+  {{ if ne (len .) 2 }}
+    {{ errorf "Expected exactly two teasers on %s; got %d" $.Path (len .) }}
   {{ end }}
-</nav>
+  <nav class="two-links" aria-label="Other pages">
+    {{ range $i, $path := . }}
+      {{ $target := site.GetPage $path }}
+      {{ if not $target }}
+        {{ errorf "Teaser page %q not found (linked from %s)" $path $.Path }}
+      {{ end }}
+      {{ $teaser := $target.Params.teaser }}
+      {{ if not $teaser }}
+        {{ errorf "Page %q has no teaser front matter (linked from %s)" $path $.Path }}
+      {{ end }}
+      {{ $position := cond (eq $i 0) "first" "second" }}
+      <article class="text {{ $position }}">
+        <div>
+          <h2>{{ $teaser.heading | default $target.Title }}</h2>
+          <div class="body">
+            {{ $teaser.textMd | markdownify }}
+          </div>
+          <a href="{{ $target.RelPermalink }}">{{ $teaser.label }}</a>
+        </div>
+      </article>
+      <div class="image {{ $position }}">
+        {{ partial "teaser-image.html" $teaser.image }}
+      </div>
+    {{ end }}
+  </nav>
+{{ end }}

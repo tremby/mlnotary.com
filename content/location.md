@@ -10,23 +10,29 @@ headlineMd: |
   we are situated on Manitoba Street
   just south of Southwest Marine Drive --
   easily accessible to the surrounding communities in Vancouver and Richmond.
-services:
-  heading: Our services
+teaser:
   textMd: |
-    As a full-service notary public practice,
-    we offer comprehensive notary services for real estate transactions,
-    personal estate planning,
-    and general notarization needs.
-    Whether you need help with
-    property transfers, wills, powers of attorney, or other legal documents,
-    our experienced team is here to support all your notary requirements.
-about:
-  heading: About us
-  textMd: |
-    We strive to serve all our customers in the highest regard.
-    We want customers to leave with confidence that
-    their documents and plans are cared for,
-    delivering the highest quality of service to our community.
+    Conveniently located in the South Vancouver neighbourhood
+    on Manitoba Street just south of SW Marine Drive,
+    our office is easily accessible from
+    Vancouver, Richmond, and surrounding areas.
+
+    Appointments are strongly recommended for all services.
+  label: How to find us
+  image:
+    src: images/Upper Left Photography - Marine Landing Notary-7.jpg
+    alt: >-
+      A modern reception area with a long marble desk, wood-paneled walls,
+      warm ceiling lighting, and a sign for Marine Landing Notary Public.
+      The space feels calm and professional.
+    position: right center
+    crops:
+      tall: 1964x3928+1870+0
+      square: 3928x3928 Right
+      wide: 4080x2295+0+640
+teasers:
+  - /services
+  - /about
 weight: 40
 menus:
   main:
