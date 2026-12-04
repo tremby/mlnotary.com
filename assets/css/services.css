@@ -194,3 +194,113 @@
     }
   }
 }
+
+/* Index of all services, grouped */
+.services-index {
+  padding-block: var(--u8);
+  background-color: var(--primary-l4);
+
+  @media (min-width: 768px) {
+    padding-block: var(--u11);
+  }
+
+  .wrap {
+    display: grid;
+    gap: var(--u8);
+
+    @media (min-width: 768px) {
+      gap: var(--u10);
+    }
+  }
+
+  .service-group {
+    display: grid;
+    gap: var(--u4);
+    align-content: start;
+
+    @media (min-width: 1024px) {
+      grid-template-columns: 1fr 2fr;
+      gap: var(--u8);
+    }
+
+    /* Rule between groups once they are stacked rows */
+    & + .service-group {
+      padding-top: var(--u8);
+      border-top: 1px solid var(--primary-l3);
+
+      @media (min-width: 768px) {
+        padding-top: var(--u10);
+      }
+    }
+
+    h2 {
+      display: flex;
+      gap: var(--u3);
+      align-items: center;
+      align-self: start;
+      font-size: var(--h4);
+      font-weight: var(--regular);
+      line-height: 1.2;
+      color: var(--primary-d3);
+
+      svg {
+        flex: none;
+        width: 1.4em;
+        height: 1.4em;
+        color: var(--primary);
+      }
+    }
+
+    ul {
+      display: grid;
+      gap: var(--u4);
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+      align-items: start;
+    }
+
+    li {
+      position: relative;
+      padding: var(--u5);
+      background-color: var(--white);
+      border-top: 4px solid var(--primary-l2);
+      border-radius: 6px;
+      box-shadow: var(--shadow);
+
+      &:hover {
+        border-top-color: var(--primary);
+      }
+      &:has(a:focus-visible) {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+      }
+    }
+
+    h3 {
+      margin-bottom: var(--u2);
+      font-size: var(--h5);
+      font-weight: var(--bold);
+      line-height: 1.2;
+      color: var(--primary-d3);
+      text-wrap: balance;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      /* Make the whole card the link's target */
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+      &:focus-visible {
+        outline: none;
+      }
+    }
+
+    p {
+      text-wrap: pretty;
+    }
+  }
+}
