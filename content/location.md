@@ -20,16 +20,15 @@ teaser:
     Appointments are strongly recommended for all services.
   label: How to find us
   image:
-    src: images/Upper Left Photography - Marine Landing Notary-7.jpg
+    src: images/47-print-0151.jpg
     alt: >-
-      A modern reception area with a long marble desk, wood-paneled walls,
-      warm ceiling lighting, and a sign for Marine Landing Notary Public.
-      The space feels calm and professional.
-    position: right center
+      Twin modern buildings, seen from across the street at roof level.
+      The building on the right is numbered 8250.
+      Mountains can be seen in the distance.
     crops:
-      tall: 1964x3928+1870+0
-      square: 3928x3928 Right
-      wide: 4080x2295+0+640
+      tall: 2016x4032+700+0
+      square: 3024x3024+0+494
+      wide: 3024x1701+0+1104
 teasers:
   - /services
   - /about
