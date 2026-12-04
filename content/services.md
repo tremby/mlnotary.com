@@ -27,6 +27,10 @@ teaser:
       tall: 2040x4080 Center
       square: 2646x2646+0+850
       wide: 2646x1488+0+1765
+cascade:
+  teasers:
+    - /location
+    - /about
 weight: 20
 menus:
   main:

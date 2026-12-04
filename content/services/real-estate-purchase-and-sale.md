@@ -11,6 +11,25 @@ callCta:
   textMd: |
     We're here to help make your property transfer as smooth as possible.
     Give us a call to discuss your transaction.
+teaser:
+  heading: Real estate conveyancing
+  textMd: |
+    Buying or selling a home?
+    We take care of the legal side of your transaction,
+    from the transfer and mortgage documents
+    to your property transfer tax return and statement of adjustments.
+  label: Explore real estate services
+  image:
+    src: images/Upper Left Photography - Marine Landing Notary-1.jpg
+    alt: >-
+      A meeting room behind a glass wall, with a round wood table,
+      orange chairs, and a wall-mounted screen,
+      beside a tall wood sliding door under a slatted wood ceiling.
+    # TODO: placeholder crops, to be tuned.
+    crops:
+      tall: 1728x3456 Center
+      square: 3456x3456 Center
+      wide: 4080x2295 Center
 menus:
   main:
     parent: services

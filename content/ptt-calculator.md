@@ -4,6 +4,9 @@ title: Property transfer tax calculator
 description: >
   Find out how much tax will be due on your property transfer,
   taking into account the first-time home buyer and newly-built home exemptions.
+teasers:
+  - /services/real-estate-purchase-and-sale
+  - /location
 weight: 50
 menus:
   main:

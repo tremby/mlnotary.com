@@ -28,6 +28,9 @@ teaser:
       tall: 1964x3928+1870+0
       square: 3928x3928 Right
       wide: 4080x2295+0+640
+teasers:
+  - /services
+  - /location
 weight: 30
 menus:
   main:
