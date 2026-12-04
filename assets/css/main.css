@@ -1,4 +1,4 @@
-@layer tokens, base, layout, components, utilities;
+@layer tokens, base, layout, components, controls, utilities;
 
 @import "lrlqip/decoder/decoder.css" layer(base);
 @import "fonts.css";
@@ -20,9 +20,10 @@
 @import "ptt-calculator.css" layer(components);
 @import "input-spinner.css" layer(components);
 @import "two-links.css" layer(components);
-@import "button.css" layer(components);
 @import "call-cta.css" layer(components);
 @import "tel-popover.css" layer(components);
 @import "skip-link.css" layer(components);
+
+@import "button.css" layer(controls);
 
 @import "utilities.css" layer(utilities);
