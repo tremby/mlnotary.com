@@ -11,12 +11,12 @@
           media="(min-width: 2400px)"
           type="image/{{ $format }}"
           srcset="
-            {{ with .Resize "375x" }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-            {{ with .Resize "640x" }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-            {{ with .Resize "768x" }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-            {{ with .Resize "1024x" }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-            {{ with .Resize "1152x" }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-            {{ with .Resize "1536x" }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+            {{ with .Resize (printf "%dx %s" 375 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+            {{ with .Resize (printf "%dx %s" 640 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+            {{ with .Resize (printf "%dx %s" 768 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+            {{ with .Resize (printf "%dx %s" 1024 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+            {{ with .Resize (printf "%dx %s" 1152 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+            {{ with .Resize (printf "%dx %s" 1536 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
           "
           width="{{ .Width }}"
           height="{{ .Height }}"
@@ -31,9 +31,9 @@
           media="(min-width: 1400px)"
           type="image/{{ $format }}"
           srcset="
-            {{ with .Resize "580x" }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-            {{ with .Resize "870x" }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-            {{ with .Resize "1160x" }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+            {{ with .Resize (printf "%dx %s" 580 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+            {{ with .Resize (printf "%dx %s" 870 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+            {{ with .Resize (printf "%dx %s" 1160 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
           "
           width="{{ .Width }}"
           height="{{ .Height }}"
@@ -48,9 +48,9 @@
           media="(min-width: 1140px)"
           type="image/{{ $format }}"
           srcset="
-            {{ with .Resize "285x" }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-            {{ with .Resize "428x" }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-            {{ with .Resize "570x" }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+            {{ with .Resize (printf "%dx %s" 285 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+            {{ with .Resize (printf "%dx %s" 428 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+            {{ with .Resize (printf "%dx %s" 570 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
           "
           width="{{ .Width }}"
           height="{{ .Height }}"
@@ -65,9 +65,9 @@
           media="(min-width: 768px)"
           type="image/{{ $format }}"
           srcset="
-            {{ with .Resize "580x" }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-            {{ with .Resize "870x" }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-            {{ with .Resize "1160x" }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+            {{ with .Resize (printf "%dx %s" 580 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+            {{ with .Resize (printf "%dx %s" 870 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+            {{ with .Resize (printf "%dx %s" 1160 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
           "
           width="{{ .Width }}"
           height="{{ .Height }}"
@@ -81,12 +81,12 @@
         <source
           type="image/{{ $format }}"
           srcset="
-            {{ with .Resize "375x" }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-            {{ with .Resize "640x" }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-            {{ with .Resize "768x" }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-            {{ with .Resize "1024x" }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-            {{ with .Resize "1152x" }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-            {{ with .Resize "1536x" }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+            {{ with .Resize (printf "%dx %s" 375 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+            {{ with .Resize (printf "%dx %s" 640 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+            {{ with .Resize (printf "%dx %s" 768 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+            {{ with .Resize (printf "%dx %s" 1024 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+            {{ with .Resize (printf "%dx %s" 1152 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+            {{ with .Resize (printf "%dx %s" 1536 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
           "
           width="{{ .Width }}"
           height="{{ .Height }}"
