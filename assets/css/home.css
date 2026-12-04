@@ -84,12 +84,17 @@
   grid-auto-rows: auto;
 
   @media (min-width: 768px) {
+    gap: var(--u4);
     max-width: 1100px;
     grid-template-columns: initial;
     grid-template-rows: auto;
     grid-auto-flow: column;
     grid-auto-rows: initial;
     grid-auto-columns: 1fr;
+  }
+
+  @media (min-width: 1024px) {
+    gap: var(--u6);
   }
 
   .card {
@@ -141,6 +146,10 @@
         --padding-base: var(--u2);
         padding-top: calc(var(--padding-base) + var(--border));
         padding-bottom: var(--padding-base);
+
+        @media (min-width: 768px) and (max-width: 900px) {
+          font-size: var(--tiny);
+        }
 
         &::before {
           display: block;
