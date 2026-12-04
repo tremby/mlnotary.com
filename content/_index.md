@@ -14,7 +14,7 @@ cards:
       We prepare the documents and guide you through to completion.
     links:
       - href: /services/real-estate-purchase-and-sale/#content
-        label: Purchases and sale
+        label: Purchases and sales
       - href: /services/mortgage-refinancing/#content
         label: Mortgage refinancing
   - heading: Personal planning
