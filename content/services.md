@@ -1,5 +1,5 @@
 ---
-layout: services
+layout: services-index
 title: Our services
 hero:
   heading: Our services

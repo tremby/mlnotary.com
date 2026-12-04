@@ -164,7 +164,7 @@
     {{ $hero := (site.GetPage "/services").Params.hero }}
     <div class="wrap">
       <div class="content">
-        <p class="services-eyebrow">{{ $hero.heading }}</p>
+          <h1 class="services-eyebrow">{{ $hero.heading }}</h1>
 
         <p class="lede">
           {{ $hero.textMd | markdownify }}
