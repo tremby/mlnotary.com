@@ -5,14 +5,14 @@
 
   <section class="home-hero">
     <div class="backdrop">
-      {{ with resources.Get "images/44-print-0148.jpg" }}
-        {{ $10_9 := partial "crop-offset.html" (slice . "2320x2088+1474+0") }}
-        {{ $4_3 := partial "crop-offset.html" (slice . "2920x2190+499+0") }}
-        {{ $16_9 := partial "crop-offset.html" (slice . "3534x1988+118+63") }}
-        {{ $2_1 := partial "crop-offset.html" (slice . "4008x2004+0+90") }}
-        {{ $3_1 := partial "crop-offset.html" (slice . "4008x1336+0+304") }}
-        {{ $4_1 := partial "crop-offset.html" (slice . "4008x1002+0+433") }}
-        {{ $6_1 := partial "crop-offset.html" (slice . "4008x668+0+476") }}
+      {{ with resources.Get "images/Vancouver_by_Sentinel-2.jpg" }}
+        {{ $10_9 := partial "crop-offset.html" (slice . "3598x3238+135+433") }}
+        {{ $4_3 := partial "crop-offset.html" (slice . "3193x2394+93+828") }}
+        {{ $16_9 := partial "crop-offset.html" (slice . "3618x2035+137+1048") }}
+        {{ $2_1 := partial "crop-offset.html" (slice . "3563x1781+0+1230") }}
+        {{ $3_1 := partial "crop-offset.html" (slice . "3467x1155+509+1495") }}
+        {{ $4_1 := partial "crop-offset.html" (slice . "4223x1056+509+1585") }}
+        {{ $6_1 := partial "crop-offset.html" (slice . "4732x789+0+1685") }}
 
         <picture>
           <!-- 6:1 -->
