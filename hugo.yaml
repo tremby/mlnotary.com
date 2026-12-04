@@ -28,3 +28,10 @@ imaging:
   webp:
     quality: 85
     method: 6
+
+caches:
+  images:
+    # Under :cacheDir (rather than the default :resourceDir) so that Netlify
+    # persists processed images between builds. Stale variants are pruned by
+    # hugo --gc.
+    dir: :cacheDir/images

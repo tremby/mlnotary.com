@@ -42,6 +42,14 @@ Deployed automatically via Netlify.
 
 Netlify is configured to run `npm run get-hours` and then `npm-build`.
 
+Processed images are cached in Hugo's cache directory,
+which Netlify keeps between builds,
+so only new or changed images are processed on each deploy.
+If the cache ever needs clearing,
+use "Clear cache and deploy site" in the Netlify dashboard.
+Locally the cache is under the OS temporary directory
+unless `HUGO_CACHEDIR` is set.
+
 Automatically updating hours
 ----------------------------
 
