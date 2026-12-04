@@ -3,7 +3,7 @@
     <div>
       <a href="/" class="logo" aria-label="Go to home page">
         {{- with resources.Get "images/logo-brand.svg" -}}
-          <img src="{{ .RelPermalink }}" width="233" height="52" alt="Marine Landing Notary Public" />
+          {{- .Content | safeHTML -}}
         {{- end -}}
       </a>
     </div>
