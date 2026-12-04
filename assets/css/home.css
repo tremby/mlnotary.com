@@ -1,28 +1,147 @@
 .home-hero {
   position: relative;
+  background-color: var(--primary);
+  color: var(--white);
 
-  .content {
+  a {
+    color: inherit;
+  }
+
+  .backdrop {
     position: relative;
-    padding-top: var(--u10);
-    padding-bottom: var(--u12);
-    text-align: center;
+    flex: none;
+    width: 100%;
 
-    @media (min-width: 1140px) {
-      padding-top: var(--u12);
-      padding-bottom: var(--u13);
+    /* Purple wash over the photograph */
+    .overlay {
+      display: block;
+      position: absolute;
+      inset: 0;
+      background: #453a60c2;
+    }
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
     }
   }
 
-  .title {
-    max-width: var(--prose);
-    margin: auto;
-    font-size: var(--h4);
-    font-weight: var(--regular);
-    line-height: 1.1;
-    text-wrap: balance;
+  .content {
+    position: relative;
+    padding-block: var(--u10);
+    text-align: center;
 
-    @media (min-width: 768px) {
-      font-size: var(--h2);
+    @media (min-width: 1140px) {
+      padding-block: var(--u12);
+    }
+
+    .intro {
+      margin-block: var(--u4);
+    }
+
+    .ctas {
+      display: flex;
+      gap: var(--u4);
+      align-items: baseline;
+      justify-content: center;
+    }
+  }
+
+  .headline {
+    font-size: var(--h2);
+    font-weight: var(--light);
+    line-height: 1.1;
+  }
+  .intro {
+    font-size: var(--h6);
+  }
+}
+
+.cards-section {
+  --section-padding: var(--u8);
+  background-color: var(--primary-l4);
+  display: grid; /* Allows the cards' negative margin-top to work as expected without also affecting this container */
+  padding: var(--section-padding) var(--u4);
+  position: relative;
+
+  @media (min-width: 850px) {
+    padding-inline: var(--u8);
+  }
+}
+
+.cards {
+  max-width: 400px;
+  margin-inline: auto;
+  display: grid;
+  gap: var(--u6);
+  margin-top: calc(-1 * (var(--section-padding) + var(--u8)));
+  grid-template-columns: 1fr;
+  grid-auto-flow: row;
+  grid-auto-rows: auto;
+
+  @media (min-width: 768px) {
+    max-width: 1100px;
+    grid-template-columns: initial;
+    grid-template-rows: auto;
+    grid-auto-flow: column;
+    grid-auto-rows: initial;
+    grid-auto-columns: 1fr;
+  }
+
+  .card {
+    background-color: var(--white);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: var(--u2);
+    border-top: 4px solid var(--primary-l2);
+    border-radius: 4px;
+    padding: var(--u4);
+
+    .heading {
+      font-size: var(--h5);
+      font-weight: normal;
+      color: var(--primary-d3);
+    }
+
+    .links {
+      margin-top: auto;
+      padding-top: var(--u2);
+      display: flex;
+      flex-direction: column;
+
+      li {
+        display: contents;
+      }
+      a {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--u4);
+        position: relative;
+        font-weight: var(--bold);
+        text-decoration: none;
+        text-wrap: balance;
+        line-height: 1.1;
+        --border: 1px;
+        --padding-base: var(--u2);
+        padding-top: calc(var(--padding-base) + var(--border));
+        padding-bottom: var(--padding-base);
+
+        &::before {
+          display: block;
+          content: "";
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%;
+          border-top: var(--border) solid var(--primary-l4);
+        }
+      }
     }
   }
 }
@@ -84,10 +203,6 @@
       font-weight: var(--regular);
       line-height: 1.4;
       text-wrap: balance;
-
-      @media (min-width: 768px) {
-        font-size: var(--h3);
-      }
     }
 
     .org {
