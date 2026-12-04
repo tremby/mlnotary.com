@@ -6,8 +6,11 @@
   border: 2px solid transparent;
   text-decoration: none;
   font-weight: var(--bold);
-  color: var(--primary-d1);
+  color: var(--primary-d1) !important;
 }
 .button:not(:disabled):hover {
   border-color: var(--primary-l2);
+}
+.button.big {
+  padding-block: 0.3em;
 }
