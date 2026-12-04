@@ -4,3 +4,4 @@ Maintained by Bart Nagel <bart@tremby.net> since 2023
 Photography by Upper Left Photography
 Photography by Josh Stuart
 Building imagery courtesy of Wesbuild
+Satellite image is from <https://commons.wikimedia.org/wiki/File:Vancouver_by_Sentinel-2.jpg> and is licensed under the Creative Commons Attribution-ShareAlike 3.0 IGO license <https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en>.
