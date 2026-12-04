@@ -37,8 +37,6 @@ menus:
     name: Real estate purchase and sale
 ---
 
-# Real estate purchase and sale services
-
 Buying or selling a property is one of the most important decisions and financial investments you'll make.
 At Marine Landing Notary Public, we guide you through the real estate conveyancing process, ensuring a seamless transfer of property ownership from seller (vendor) to buyer (purchaser).
 We handle all necessary legal documents to make your transition to or from homeownership as smooth as possible.

@@ -56,6 +56,53 @@
   }
 }
 
+/* Small label above a services heading, shared by the hero and masthead */
+.services-eyebrow {
+  margin-bottom: var(--u2);
+  color: var(--white);
+  font-size: var(--tiny);
+  font-weight: var(--regular);
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    text-underline-offset: 0.25em;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+/* Compact title band for individual service pages */
+.services-masthead {
+  padding-block: var(--u7);
+  background-color: var(--primary);
+  color: var(--white);
+  text-align: center;
+
+  @media (min-width: 768px) {
+    padding-block: var(--u9);
+  }
+
+  h1 {
+    max-width: var(--prose);
+    margin: auto;
+    color: var(--white);
+    font-size: var(--h3);
+    font-weight: var(--light);
+    line-height: 1.2;
+    text-wrap: balance;
+
+    @media (min-width: 768px) {
+      font-size: var(--h2);
+    }
+  }
+}
+
 .services-body {
   .wrap {
     max-width: 100%;

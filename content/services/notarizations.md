@@ -20,8 +20,6 @@ menus:
     name: Notarizations
 ---
 
-# Notarization services
-
 When we notarize a document, we are administering an oath, affirmation, or declaration over it.
 
 We notarize a variety of personal documents, including but not limited to:
