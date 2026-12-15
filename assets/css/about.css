@@ -7,7 +7,7 @@
    * matching its edges (set in front matter), so it seems to carry on.
    */
   .team-photo {
-    --cap: 1920px;
+    --cap: 1170px;
 
     container-type: inline-size;
     background:
