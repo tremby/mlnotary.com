@@ -10,7 +10,7 @@
 {{ $opts := . }}
 {{ with resources.Get (printf "images/%s" $opts.image) }}
   {{ $orig := . }}
-  {{ $widths := $opts.widths | default (slice 240 360 480 720 960) }}
+  {{ $widths := $opts.widths | default (slice 120 180 240 360 480 720 960) }}
 
   {{- /* One entry per crop: the alternates, then the default */ -}}
   {{ $variants := slice }}

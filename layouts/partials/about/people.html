@@ -13,7 +13,12 @@
           <div class="tabs">
             {{ range .people }}
               <button type="button" class="tab" role="tab" id="tab-{{ .id }}" aria-controls="{{ .id }}" data-tab>
-                {{ partial "about/picture.html" (dict "image" .image "crop" .crop "alt" "" "sizes" "(min-width: 900px) 6.5rem, 20vw") }}
+                {{ partial "about/picture.html" (dict
+                  "image" .image
+                  "crop" .crop
+                  "alt" ""
+                  "sizes" "(min-width: 900px) 6.5rem, (min-width: 768px) calc((100vw - 15rem) / 5), calc((100vw - 6rem) / 5)"
+                ) }}
                 {{- /* Accessible name starts with the visible first name, for voice control */ -}}
                 <span class="tab-name">{{ .shortName }}<span class="visually-hidden"> {{ index (split .name " " | last 1) 0 }}, {{ lower .role }}</span></span>
               </button>
@@ -30,9 +35,13 @@
               {{ partial "about/picture.html" (dict
                 "image" .image
                 "crop" .crop
-                "alternates" (slice (dict "media" "(max-width: 449px)" "crop" .bleedCrop))
+                "alternates" (slice (dict
+                  "media" "(max-width: 449px)"
+                  "crop" .bleedCrop
+                  "widths" (slice 360 560 800 1000 1240)
+                ))
                 "alt" .alt
-                "sizes" "(min-width: 768px) 16rem, (min-width: 576px) 40vw, (min-width: 450px) 13rem, 100vw"
+                "sizes" "(min-width: 768px) 16rem, (min-width: 576px) min(16rem, 0.4 * (100vw - 6rem)), (min-width: 450px) 13rem, calc(100vw - 3rem)"
               ) }}
             </div>
             <div class="text">
