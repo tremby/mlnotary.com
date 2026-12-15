@@ -195,13 +195,13 @@
 
   .group,
   .tabs {
-    @media (max-width: 899px) {
+    @media (width < 900px) {
       display: contents;
     }
   }
 
   .group-label {
-    @media (max-width: 899px) {
+    @media (width < 900px) {
       display: none;
     }
 
