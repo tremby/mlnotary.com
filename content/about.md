@@ -24,10 +24,10 @@ introMd: |-
 teamPhoto:
   image: 261022-MLNotary-Final-6144px-0050.jpg
   crop: 6144x2633+0+160 # 21:9
-  # Averaged from the photo's left and right edges within the crop, in four
-  # bands from top to bottom; the photo fades into these on very wide screens
+  # Averaged from the photo's left and right edges within the crop,
+  # in bands bands from top to bottom; the photo fades into these on very wide screens
   edgeColors:
-    left: ["#aaaeac", "#9ea3a3", "#8f9699", "#8e9598"]
+    left: ["#a8acab", "#a8b5b2", "#a2adaa", "#97a2a2", "#92979a", "#8d9798", "#8d9392", "#8d9597"]
     right: ["#a1a5a6", "#a6aaab", "#a7abac", "#a6aaab"]
   alt: >
     The Marine Landing team stands together in front of a plain grey
