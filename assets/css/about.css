@@ -59,6 +59,7 @@
     text-transform: uppercase;
     text-align: center;
     color: var(--primary-l1);
+    text-wrap: balance;
   }
 
   .body {
