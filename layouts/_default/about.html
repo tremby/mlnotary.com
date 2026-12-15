@@ -6,6 +6,11 @@
         style="{{ printf "--edge-left: %s; --edge-right: %s" (delimit .edgeColors.left ", ") (delimit .edgeColors.right ", ") | safeCSS }}"
       >
         {{ partial "about/picture.html" (merge . (dict
+          "alternates" (slice (dict
+            "media" "(max-width: 767px)"
+            "crop" .narrowCrop
+            "widths" (slice 640 960 1280 1600)
+          ))
           "widths" (slice 640 960 1280 1600 1920 2560 3200 3840)
           "sizes" "(min-width: 1920px) 1920px, 100vw"
           "loading" "eager"

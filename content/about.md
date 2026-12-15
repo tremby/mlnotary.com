@@ -24,6 +24,8 @@ introMd: |-
 teamPhoto:
   image: 261022-MLNotary-Final-6144px-0050.jpg
   crop: 6144x2633+0+160 # 21:9
+  # Below 768 px: trims the sides for a taller picture
+  narrowCrop: 4992x3120+576+160 # 16:10
   # Averaged from the photo's left and right edges within the crop,
   # in bands bands from top to bottom; the photo fades into these on very wide screens
   edgeColors:
@@ -44,7 +46,9 @@ notaries:
     shortName: Jonathan
     role: Principal, notary public
     image: 261022-MLNotary-Final-6144px-0012.jpg
-    crop: 4096x5120+0+320
+    crop: 4096x5120+0+320 # 4:5
+    # Below 450 px, full bleed in the profile card
+    bleedCrop: 4096x4096+0+256
     alt: >
       A man with glasses and short dark hair, smiling broadly,
       in a blue tweed suit, white shirt, and blue tie.
@@ -87,7 +91,8 @@ notaries:
     shortName: Angie
     role: Associate notary public
     image: 261022-MLNotary-Final-6144px-0020.jpg
-    crop: 4096x5120+0+320
+    crop: 4096x5120+0+320 # 4:5
+    bleedCrop: 4096x4096+0+256
     alt: >
       A woman with long dark hair, smiling broadly,
       in a black blazer over a cream blouse.
@@ -124,7 +129,8 @@ notaries:
     shortName: Tommy
     role: Associate notary public
     image: 261022-MLNotary-Final-6144px-0007.jpg
-    crop: 4096x5120+0+320
+    crop: 4096x5120+0+320 # 4:5
+    bleedCrop: 4096x4096+0+256
     alt: >
       A man with short dark hair, smiling slightly,
       in a navy suit, white shirt, and black tie.
@@ -155,7 +161,8 @@ notaries:
     shortName: Anne
     role: Associate notary public
     image: 261022-MLNotary-Final-6144px-0036.jpg
-    crop: 4096x5120+0+320
+    crop: 4096x5120+0+320 # 4:5
+    bleedCrop: 4096x4096+0+256
     alt: >
       A woman with long straight dark hair, smiling,
       in a black blazer over a royal blue top.
@@ -190,7 +197,8 @@ management:
     shortName: Gwen
     role: Office manager
     image: 261022-MLNotary-Final-6144px-0039.jpg
-    crop: 4096x5120+0+320
+    crop: 4096x5120+0+320 # 4:5
+    bleedCrop: 4096x4096+0+256
     alt: >
       A woman with long wavy dark hair, smiling broadly,
       in a navy blouse.

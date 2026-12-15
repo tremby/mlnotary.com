@@ -27,7 +27,13 @@
         {{ range .people }}
           <div class="panel" id="{{ .id }}">
             <div class="portrait">
-              {{ partial "about/picture.html" (dict "image" .image "crop" .crop "alt" .alt "sizes" "(min-width: 768px) 16rem, 13rem") }}
+              {{ partial "about/picture.html" (dict
+                "image" .image
+                "crop" .crop
+                "alternates" (slice (dict "media" "(max-width: 449px)" "crop" .bleedCrop))
+                "alt" .alt
+                "sizes" "(min-width: 768px) 16rem, (min-width: 576px) 40vw, (min-width: 450px) 13rem, 100vw"
+              ) }}
             </div>
             <div class="text">
               <h3 class="name" id="{{ .id }}-name">{{ .name }}</h3>

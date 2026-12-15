@@ -300,18 +300,26 @@
   }
 
   .panel {
+    --pad: var(--u4);
+    --radius: 6px;
+
     max-width: 52rem;
     width: 100%;
     margin-inline: auto;
-    padding: var(--u6);
-    border-radius: 6px;
+    padding: var(--pad);
+    border-radius: var(--radius);
     background-color: var(--white);
     box-shadow: var(--shadow);
 
     /* Portrait floats beside the text, which flows on underneath it */
-    @media (min-width: 768px) {
+    @media (min-width: 576px) {
+      --pad: var(--u6);
+
       display: flow-root;
-      padding: var(--u8);
+    }
+
+    @media (min-width: 768px) {
+      --pad: var(--u8);
     }
 
     &[hidden]:not([hidden="until-found"]) {
@@ -326,18 +334,27 @@
     }
 
     .portrait {
-      max-width: 13rem;
-      margin: 0 auto var(--u6);
-
-      @media (min-width: 768px) {
-        float: right;
-        width: 16rem;
-        max-width: none;
-        margin: 0 0 var(--u5) var(--u8);
-      }
+      /* Full bleed at the top of the card, with a shorter crop */
+      margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) var(--u5);
 
       img {
-        border-radius: var(--u1);
+        border-radius: var(--radius) var(--radius) 0 0;
+      }
+
+      @media (min-width: 450px) {
+        max-width: 13rem;
+        margin: 0 auto var(--u6);
+
+        img {
+          border-radius: var(--u1);
+        }
+      }
+
+      @media (min-width: 576px) {
+        float: right;
+        width: min(16rem, 40%);
+        max-width: none;
+        margin: 0 0 var(--u5) var(--pad);
       }
     }
 
