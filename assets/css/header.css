@@ -19,7 +19,11 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: var(--u6);
+    gap: var(--u4);
+
+    @media (min-width: 900px) {
+      gap: var(--u6);
+    }
   }
 
   .brand {
@@ -28,14 +32,12 @@
 
   .logo svg {
     display: block;
-    width: 180px;
+    max-width: 200px;
+    width: 100%;
     height: auto;
 
     @media (min-width: 450px) {
-      width: 224px;
-    }
-    @media (min-width: 768px) {
-      width: 269px;
+      max-width: none;
     }
   }
 
@@ -77,6 +79,10 @@
     white-space: nowrap;
 
     @media (min-width: 768px) {
+      font-size: var(--h6);
+    }
+
+    @media (min-width: 900px) {
       font-size: var(--h5);
     }
   }
