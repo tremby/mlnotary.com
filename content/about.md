@@ -48,7 +48,7 @@ notaries:
     image: 261022-MLNotary-Final-6144px-0012.jpg
     crop: 4096x5120+0+320 # 4:5
     # Below 450 px, full bleed in the profile card
-    bleedCrop: 4096x4096+0+256
+    bleedCrop: 4006x4006+90+450
     alt: >
       A man with glasses and short dark hair, smiling broadly,
       in a blue tweed suit, white shirt, and blue tie.
@@ -92,7 +92,7 @@ notaries:
     role: Associate notary public
     image: 261022-MLNotary-Final-6144px-0020.jpg
     crop: 4096x5120+0+320 # 4:5
-    bleedCrop: 4096x4096+0+256
+    bleedCrop: 3746x3746+0+529
     alt: >
       A woman with long dark hair, smiling broadly,
       in a black blazer over a cream blouse.
@@ -130,7 +130,7 @@ notaries:
     role: Associate notary public
     image: 261022-MLNotary-Final-6144px-0007.jpg
     crop: 4096x5120+0+320 # 4:5
-    bleedCrop: 4096x4096+0+256
+    bleedCrop: 3876x3876+110+320
     alt: >
       A man with short dark hair, smiling slightly,
       in a navy suit, white shirt, and black tie.
@@ -162,7 +162,7 @@ notaries:
     role: Associate notary public
     image: 261022-MLNotary-Final-6144px-0036.jpg
     crop: 4096x5120+0+320 # 4:5
-    bleedCrop: 4096x4096+0+256
+    bleedCrop: 4016x4016+80+164
     alt: >
       A woman with long straight dark hair, smiling,
       in a black blazer over a royal blue top.
