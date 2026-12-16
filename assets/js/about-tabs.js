@@ -35,7 +35,17 @@ for (const root of document.querySelectorAll("[data-tabs]")) {
     panel.addEventListener("beforematch", () => select(i));
   }
 
+  // Portraits are lazy-loaded; start fetching a person's as soon as their
+  // tab is hovered or focused, so it is likely ready by the time of the click
+  function preload(i) {
+    const img = panels[i].querySelector(".portrait img");
+    if (img) img.loading = "eager";
+  }
+
   for (const [i, tab] of tabs.entries()) {
+    for (const type of ["pointerenter", "focus"]) {
+      tab.addEventListener(type, () => preload(i), { once: true });
+    }
     tab.addEventListener("click", () => select(i, { updateHash: true }));
     tab.addEventListener("keydown", (event) => {
       const last = tabs.length - 1;
