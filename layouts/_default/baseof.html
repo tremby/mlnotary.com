@@ -61,6 +61,9 @@
         gtag("js", new Date());
         gtag("config", "{{ . }}");
       </script>
+      {{ with resources.Get "js/analytics.js" | resources.Minify -}}
+        <script src="{{ .RelPermalink }}" defer></script>
+      {{- end }}
     {{ end }}
   </head>
   <body>
