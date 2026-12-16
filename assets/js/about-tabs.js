@@ -17,7 +17,6 @@ for (const root of document.querySelectorAll("[data-tabs]")) {
   for (const [i, panel] of panels.entries()) {
     panel.setAttribute("role", "tabpanel");
     panel.setAttribute("aria-labelledby", tabs[i].id);
-    panel.tabIndex = 0;
   }
 
   function select(index, { focus = false, updateHash = false } = {}) {
@@ -26,6 +25,8 @@ for (const root of document.querySelectorAll("[data-tabs]")) {
       tab.setAttribute("aria-selected", selected ? "true" : "false");
       tab.tabIndex = selected ? 0 : -1;
       panels[i].hidden = selected ? false : hiddenValue;
+      // "until-found" panels are still rendered, so they would be tab stops
+      panels[i].tabIndex = selected ? 0 : -1;
     }
     if (focus) tabs[index].focus();
     if (updateHash) history.replaceState(null, "", `#${panels[index].id}`);
