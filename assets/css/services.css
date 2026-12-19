@@ -198,7 +198,7 @@
 /* Index of all services, grouped */
 .services-index {
   padding-block: var(--u8);
-  background-color: var(--primary-l4);
+  background-color: var(--primary-l5);
 
   @media (min-width: 768px) {
     padding-block: var(--u11);
