@@ -49,6 +49,17 @@
       align-items: baseline;
       justify-content: center;
     }
+
+    .when-small {
+      @media (min-width: 420px) {
+        display: none;
+      }
+    }
+    .when-big {
+      @media (width < 420px) {
+        display: none;
+      }
+    }
   }
 
   .headline {

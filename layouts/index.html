@@ -213,9 +213,10 @@
           <div class="ctas">
             <a href="tel:{{ hugo.Data.meta.phone_intl }}" class="button big">
               {{ partial "phone-icon.html" }}
-              Call {{ hugo.Data.meta.phone }}
+              Call <span class="when-small">our office</span><span class="when-big">{{ hugo.Data.meta.phone }}</span>
             </a>
             <a href="mailto:{{ hugo.Data.meta.email }}" class="button big white">
+              {{ partial "mail-icon.html" }}
               Email us
             </a>
           </div>

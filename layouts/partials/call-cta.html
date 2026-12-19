@@ -8,9 +8,10 @@
   <div class="ctas">
     <a href="tel:{{ hugo.Data.meta.phone_intl }}" class="button">
       {{ partial "phone-icon.html" }}
-      Call our office
+      Call <span class="when-big">our office</span><span class="when-small">us</span>
     </a>
     <a href="mailto:{{ hugo.Data.meta.email }}" class="button white">
+      {{ partial "mail-icon.html" }}
       Email us
     </a>
   </div>

@@ -7,4 +7,6 @@
   width: 1px;
 }
 
-
+.container {
+  container-type: inline-size;
+}
