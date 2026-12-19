@@ -14,3 +14,6 @@
 .button.big {
   padding-block: 0.3em;
 }
+.button.white {
+  background-color: var(--white);
+}

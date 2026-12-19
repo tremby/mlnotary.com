@@ -4,26 +4,17 @@
   width: 100%;
   max-width: var(--wrap-width);
   margin: auto;
-  padding-left: var(--wrap-gutter);
-  padding-right: var(--wrap-gutter);
-}
-@media (min-width: 768px) {
-  .wrap {
-    padding-left: var(--u12);
-    padding-right: var(--u12);
-  }
-}
+  padding-inline: var(--wrap-gutter);
 
-@media (min-width: 1140px) {
-  .wrap {
-    padding-left: var(--u13);
-    padding-right: var(--u13);
+  @media (min-width: 768px) {
+    --wrap-gutter: var(--u12);
   }
-}
 
-@media (min-width: 1600px) {
-  .wrap {
-    padding-left: var(--u14);
-    padding-right: var(--u14);
+  @media (min-width: 1140px) {
+    --wrap-gutter: var(--u13);
+  }
+
+  @media (min-width: 1600px) {
+    --wrap-gutter: var(--u14);
   }
 }
