@@ -1,61 +1,55 @@
 {{ define "main" }}
-  {{ if not (len (findRE `<h1.*?>` .Content 1)) }}
-    <h1 class="visually-hidden">{{ .Params.title }}</h1>
-  {{ end }}
-
-  <section class="about-main">
-    <div class="photo-column">
-      <div class="headline">
-        {{ .Params.headlineMd | markdownify }}
-      </div>
-      <span class="rule"></span>
-      {{ with resources.Get "images/261022-MLNotary-Final-6144px-0012.jpg" }}
-        {{ with partial "crop-offset.html" (slice . "3994x3994+102+264") }}
-          {{ $img := . }}
-          <figure style="max-width: 460px">
-            <picture>
-              {{ range slice "avif" "webp" "jpeg" }}
-                {{ $format := . }}
-                {{ with $img }}
-                  <source
-                    type="image/{{ $format }}"
-                    srcset="
-                      {{ with .Resize (printf "%dx %s" 296 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                      {{ with .Resize (printf "%dx %s" 400 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                      {{ with .Resize (printf "%dx %s" 460 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                      {{ with .Resize (printf "%dx %s" 592 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                      {{ with .Resize (printf "%dx %s" 800 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                      {{ with .Resize (printf "%dx %s" 920 $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
-                    "
-                    width="{{ .Width }}"
-                    height="{{ .Height }}"
-                  >
-                {{ end }}
-              {{ end }}
-              {{ with .Resize "296x jpeg" }}
-                <img
-                  src="{{ .RelPermalink }}"
-                  width="{{ .Width }}"
-                  height="{{ .Height }}"
-                  alt="An Asian man with glasses smiles at the camera. He wears a blue suit with a white shirt and a blue tie. His dark hair is cropped short on the sides, and is longer on top, styled to the side."
-                  sizes="auto, (min-width: 1140px) 460px, (min-width: 768px) 40vw, (min-width: 536px) 460px, 79vw"
-                  loading="eager"
-                  class="force-lqip"
-                  style="{{ partial "lqip-style-rule.html" . | safeCSS }}"
-                >
-              {{ end }}
-            </picture>
-            <figcaption>Jonathan Wong</figcaption>
-          </figure>
-        {{ end }}
-      {{ end }}
-    </div>
-    <div class="text-column">
-      <div class="markup">
-        {{ .Content }}
+  <section class="about-intro">
+    {{ with .Params.teamPhoto }}
+      <figure
+        class="team-photo"
+        style="{{ printf "--edge-left: %s; --edge-right: %s" (delimit .edgeColors.left ", ") (delimit .edgeColors.right ", ") | safeCSS }}"
+      >
+        {{ partial "about/picture.html" (merge . (dict
+          "alternates" (slice (dict
+            "media" "(max-width: 767px)"
+            "crop" .narrowCrop
+            "widths" (slice 640 960 1280 1600)
+          ))
+          "widths" (slice 640 960 1280 1600 1920 2560)
+          "sizes" "(min-width: 1170px) 1170px, 100vw"
+          "loading" "eager"
+        )) }}
+      </figure>
+    {{ end }}
+    <div class="wrap">
+      <div class="intro">
+        <h1>{{ .Params.heading }}</h1>
+        <p class="tagline">{{ .Params.tagline }}</p>
+        <div class="body">
+          {{ .Params.introMd | markdownify }}
+        </div>
       </div>
     </div>
   </section>
+
+  {{ partial "about/people.html" .Params }}
+
+  <section class="about-values" aria-labelledby="values-heading">
+    <div class="wrap">
+      <h2 id="values-heading">{{ .Params.values.heading }}</h2>
+      <ul>
+        {{ range .Params.values.items }}
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              {{ .iconPaths | safeHTML }}
+            </svg>
+            <h3>{{ .title }}</h3>
+            <p>{{ .textMd | markdownify }}</p>
+          </li>
+        {{ end }}
+      </ul>
+    </div>
+  </section>
+
+  <div class="about-cta wrap">
+    {{ partial "call-cta.html" .Params.callCta }}
+  </div>
 
   {{ partial "two-links" . }}
 

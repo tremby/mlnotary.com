@@ -1,46 +1,385 @@
-.about-main {
-  display: flex;
-  flex-wrap: wrap;
+.about-intro {
+  padding-bottom: var(--u11);
   background-color: var(--white);
 
-  .photo-column,
-  .text-column {
-    flex: none;
-    width: 100%;
-    padding: var(--u8) var(--u10) var(--u10);
+  /*
+   * Full width up to a cap; beyond it the photo's sides fade into gradients
+   * matching its edges (set in front matter), so it seems to carry on.
+   */
+  .team-photo {
+    --cap: 1170px;
 
-    @media (min-width: 768px) {
-      width: 50%;
+    container-type: inline-size;
+    background:
+      linear-gradient(var(--edge-left)) left / 50% 100% no-repeat,
+      linear-gradient(var(--edge-right)) right / 50% 100% no-repeat;
+
+    img {
+      /* The fade grows from nothing at the cap, so there is no sudden change */
+      --fade: clamp(0px, 100cqw - var(--cap), 8rem);
+
+      display: block;
+      width: 100%;
+      max-width: var(--cap);
+      height: auto;
+      margin-inline: auto;
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 var(--fade),
+        #000 calc(100% - var(--fade)),
+        transparent
+      );
     }
   }
 
-  .headline {
-    max-width: var(--prose);
-    margin: auto;
-    font-size: var(--h2);
+  .intro {
+    max-width: 44rem;
+    margin: var(--u9) auto 0;
+  }
+
+  h1 {
+    font-size: var(--h3);
     font-weight: var(--light);
-    line-height: 1.2;
+    line-height: 1.15;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--primary-d2);
+
+    @media (min-width: 768px) {
+      font-size: var(--h2);
+    }
+  }
+
+  .tagline {
+    margin-top: var(--u3);
+    font-size: var(--tiny);
+    font-weight: var(--bold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--primary-l1);
     text-wrap: balance;
   }
 
-  .rule {
-    margin-top: var(--u8);
+  .body {
+    margin-top: var(--u7);
+    font-size: var(--h6);
+    line-height: 1.6;
+
+    p + p {
+      margin-top: var(--u4);
+    }
+  }
+}
+
+/* Section headings */
+:is(.about-switcher, .about-values) > .wrap > h2 {
+  margin-bottom: var(--u8);
+  font-size: var(--h3);
+  font-weight: var(--regular);
+  line-height: 1.2;
+  text-align: center;
+  color: var(--primary-d2);
+}
+
+/* Name, role, and biography text */
+.about-switcher .panel {
+  .name {
+    font-size: var(--h4);
+    font-weight: var(--regular);
+    line-height: 1.2;
+    color: var(--primary-d2);
   }
 
-  figure {
-    margin: var(--u8) auto 0;
+  .role {
+    margin-top: var(--u1);
+    font-size: var(--tiny);
+    font-weight: var(--bold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary-l1);
+  }
 
-    img {
-      width: 100%;
-      border-radius: var(--u1);
+  .bio-text {
+    line-height: 1.6;
+
+    p + p {
+      margin-top: var(--u4);
     }
   }
 
-  .text-column {
-    font-size: var(--h6);
+  .portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
 
-    .markup {
-      max-width: var(--prose);
+.about-values {
+  padding-block: var(--u11);
+  background-color: var(--white);
+
+  ul {
+    display: grid;
+    gap: var(--u8) var(--u10);
+    max-width: 60rem;
+    margin-inline: auto;
+
+    @media (min-width: 768px) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--u1) var(--u4);
+    align-items: center;
+  }
+
+  svg {
+    box-sizing: content-box;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: var(--u3);
+    border-radius: 50%;
+    background-color: var(--primary-l4);
+    color: var(--primary);
+  }
+
+  h3 {
+    font-size: var(--h5);
+    font-weight: var(--regular);
+    color: var(--primary-d2);
+  }
+
+  p {
+    grid-column: 2;
+    line-height: 1.6;
+  }
+}
+
+.about-cta {
+  padding-bottom: var(--u11);
+
+  .call-cta {
+    max-width: 48rem;
+    margin: 0 auto;
+  }
+}
+
+/* Team profile switcher */
+
+.about-switcher {
+  padding-block: var(--u11);
+  background-color: var(--primary-l5);
+
+  .tablist {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--u3);
+    margin-bottom: var(--u8);
+
+    @media (min-width: 900px) {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: var(--u8);
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .group,
+  .tabs {
+    @media (width < 900px) {
+      display: contents;
+    }
+  }
+
+  .group-label {
+    @media (width < 900px) {
+      display: none;
+    }
+
+    margin-bottom: var(--u3);
+    font-size: var(--micro);
+    font-weight: var(--bold);
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary-l1);
+
+    /* Wrap to the width of the group's thumbnails rather than widen it */
+    @media (min-width: 900px) {
+      contain: inline-size;
+    }
+  }
+
+  .tabs {
+    @media (min-width: 900px) {
+      display: flex;
+      gap: var(--u5);
+    }
+  }
+
+  .tab {
+    display: grid;
+    /* Names may be wider than the thumbnail but must not widen the tab */
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    justify-items: center;
+    gap: var(--u2);
+    padding: 0;
+    font-size: var(--micro);
+    border-radius: var(--u1);
+    font-weight: var(--bold);
+    color: var(--primary-l1);
+
+    @media (min-width: 900px) {
+      width: 6.5rem;
+      font-size: var(--body);
+    }
+
+    .tab-name {
+      width: max-content;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--u1);
+      outline: 3px solid transparent;
+      outline-offset: 2px;
+      filter: grayscale(0.6);
+      opacity: 0.7;
+      transition: opacity 0.2s, filter 0.2s, outline-color 0.2s;
+    }
+
+    &:hover img {
+      filter: none;
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      img {
+        box-shadow:
+          0 0 0 5px var(--primary-l5),
+          0 0 0 7px var(--primary-d3);
+      }
+
+      .tab-name {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+    }
+
+    &[aria-selected="true"] {
+      color: var(--primary-d2);
+
+      img {
+        filter: none;
+        opacity: 1;
+        outline-color: var(--primary);
+      }
+    }
+  }
+
+  .panels {
+    display: grid;
+    gap: var(--u7);
+  }
+
+  &.is-enhanced .panels {
+    gap: 0;
+  }
+
+  .panel {
+    --pad: var(--u4);
+    --radius: 6px;
+
+    max-width: 52rem;
+    width: 100%;
+    margin-inline: auto;
+    padding: var(--pad);
+    border-radius: var(--radius);
+    background-color: var(--white);
+    box-shadow: var(--shadow);
+
+    /* Portrait floats beside the text, which flows on underneath it */
+    @media (min-width: 576px) {
+      --pad: var(--u6);
+
+      display: flow-root;
+    }
+
+    @media (min-width: 768px) {
+      --pad: var(--u8);
+    }
+
+    &[hidden]:not([hidden="until-found"]) {
+      display: none;
+    }
+
+    /* Hidden but searchable: the browser skips the contents; drop the box too */
+    &[hidden="until-found"] {
+      padding: 0;
+      background: none;
+      box-shadow: none;
+    }
+
+    .portrait {
+      /* Full bleed at the top of the card, with a shorter crop */
+      margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) var(--u5);
+
+      img {
+        border-radius: var(--radius) var(--radius) 0 0;
+      }
+
+      @media (min-width: 450px) {
+        max-width: 13rem;
+        margin: 0 auto var(--u6);
+
+        img {
+          border-radius: var(--u1);
+        }
+      }
+
+      @media (min-width: 576px) {
+        float: right;
+        width: min(16rem, 40%);
+        max-width: none;
+        margin: 0 0 var(--u5) var(--pad);
+      }
+    }
+
+    .bio-text {
+      margin-top: var(--u5);
+      font-size: var(--h6);
+    }
+  }
+}
+
+@media print {
+  .about-switcher {
+    .tablist {
+      display: none;
+    }
+
+    .panels {
+      gap: var(--u7);
+    }
+
+    .panel[hidden] {
+      display: flow-root;
+      content-visibility: visible;
+      padding: var(--u8);
     }
   }
 }

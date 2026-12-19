@@ -1,0 +1,74 @@
+{{- /*
+  Responsive picture from an image in assets/images.
+  Takes a dict with `image` (file name), optional `crop` (geometry for
+  crop-offset.html), `widths`, `sizes`, `alt`, and optional `loading`
+  (default lazy).
+  For art direction, `alternates` is an optional list of dicts with `media`
+  and `crop`, and optionally their own `widths` and `sizes`; the first whose
+  media query matches is used.
+*/ -}}
+{{ $opts := . }}
+{{ with resources.Get (printf "images/%s" $opts.image) }}
+  {{ $orig := . }}
+  {{ $widths := $opts.widths | default (slice 120 180 240 360 480 720 960) }}
+
+  {{- /* One entry per crop: the alternates, then the default */ -}}
+  {{ $variants := slice }}
+  {{ range $opts.alternates }}
+    {{ $variants = $variants | append (dict
+      "img" (partial "crop-offset.html" (slice $orig .crop))
+      "media" .media
+      "widths" (.widths | default $widths)
+      "sizes" (.sizes | default $opts.sizes)
+    ) }}
+  {{ end }}
+  {{ $img := $orig }}
+  {{ with $opts.crop }}
+    {{ $img = partial "crop-offset.html" (slice $orig .) }}
+  {{ end }}
+  {{ $variants = $variants | append (dict "img" $img "widths" $widths "sizes" $opts.sizes) }}
+
+  <picture>
+    {{ range $variants }}
+      {{ $v := . }}
+      {{ $formats := slice "avif" "webp" }}
+      {{ if .media }}
+        {{ $formats = $formats | append "jpeg" }}
+      {{ end }}
+      {{ range $formats }}
+        {{ $format := . }}
+        {{ with $v.img.Resize (printf "%dx %s" (index $v.widths 0) $format) }}
+          <source
+            type="image/{{ $format }}"
+            {{ with $v.media }}media="{{ . }}"{{ end }}
+            srcset="
+              {{ range $v.widths }}
+                {{ with $v.img.Resize (printf "%dx %s" . $format) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+              {{ end }}
+            "
+            sizes="auto, {{ $v.sizes }}"
+            width="{{ .Width }}"
+            height="{{ .Height }}"
+          >
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    {{ with $img.Resize (printf "%dx jpeg" (index $widths 0)) }}
+      <img
+        src="{{ .RelPermalink }}"
+        srcset="
+          {{ range $widths }}
+            {{ with $img.Resize (printf "%dx jpeg" .) }}{{ .RelPermalink }} {{ .Width }}w,{{ end }}
+          {{ end }}
+        "
+        sizes="auto, {{ $opts.sizes }}"
+        width="{{ .Width }}"
+        height="{{ .Height }}"
+        alt="{{ $opts.alt }}"
+        loading="{{ $opts.loading | default "lazy" }}"
+        class="force-lqip"
+        style="{{ partial "lqip-style-rule.html" . | safeCSS }}"
+      >
+    {{ end }}
+  </picture>
+{{ end }}
