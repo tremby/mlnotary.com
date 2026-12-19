@@ -130,11 +130,12 @@
   }
 
   nav {
-    background-color: var(--grey-l5);
-
-    @media (min-width: 768px) {
-      width: 33.33333%;
+    @media (width < 768px) {
+      display: none;
     }
+
+    background-color: var(--grey-l5);
+    width: 33.33333%;
 
     ul {
       display: flex;
