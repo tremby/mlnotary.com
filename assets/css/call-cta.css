@@ -20,6 +20,13 @@
     text-wrap: pretty;
   }
 
+  .ctas {
+    display: flex;
+    gap: var(--u4);
+    align-items: baseline;
+    justify-content: center;
+  }
+
   .button {
     font-size: var(--h6);
     white-space: nowrap;

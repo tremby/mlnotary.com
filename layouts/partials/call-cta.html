@@ -5,8 +5,13 @@
     {{ .textMd | markdownify }}
   </div>
 
-  <a href="tel:{{ hugo.Data.meta.phone_intl }}" class="button">
-    {{ partial "phone-icon.html" }}
-    Call Us
-  </a>
+  <div class="ctas">
+    <a href="tel:{{ hugo.Data.meta.phone_intl }}" class="button">
+      {{ partial "phone-icon.html" }}
+      Call our office
+    </a>
+    <a href="mailto:{{ hugo.Data.meta.email }}">
+      Email us
+    </a>
+  </div>
 </section>
