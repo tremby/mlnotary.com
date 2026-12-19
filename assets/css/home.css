@@ -64,6 +64,9 @@
 .cards-section {
   --section-padding: var(--u8);
   background-color: var(--primary-l5);
+  background-image: url(../images/logomark-single.svg);
+  background-size: 10px 10px;
+  background-position: -5px -5px;
   display: grid; /* Allows the cards' negative margin-top to work as expected without also affecting this container */
   padding: var(--section-padding) var(--u4);
   position: relative;

@@ -199,6 +199,9 @@
 .services-index {
   padding-block: var(--u8);
   background-color: var(--primary-l5);
+  background-image: url(../images/logomark-single.svg);
+  background-size: 10px 10px;
+  background-position: -5px -5px;
 
   @media (min-width: 768px) {
     padding-block: var(--u11);
